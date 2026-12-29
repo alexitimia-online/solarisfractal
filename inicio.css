@@ -1,0 +1,186 @@
+/* Inicio de solarisfractal.com. El estilo viene de agenda.solarisfractal.com, que es el estándar. */
+@font-face { font-family: "Fira Condensed"; src: url("/fuentes/fira.woff2") format("woff2"); font-weight: 800; font-display: swap; }
+@font-face { font-family: Nunito; src: url("/fuentes/nunito.woff2") format("woff2"); font-weight: 200 1000; font-display: swap; }
+
+:root {
+  --noche: #05060d;
+  --cielo: #03000f; /* el borde de la ilustración de los cartógrafos */
+  --violeta: #1b1130;
+  --papel: #fff8e8;
+  --tinta: #1b1130;
+  --sol: #ffb52e;
+  --magenta: #e0006f;
+  --cian: #35cbe0;
+  --suave: #cfc6dd;
+  --margen: clamp(1.25rem, 5vw, 5rem);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--noche); color: var(--papel); font: 400 1.0625rem/1.6 Nunito, system-ui, sans-serif; }
+h1, h2, h3 { font-family: "Fira Condensed", "Arial Narrow", sans-serif; font-weight: 800; line-height: 1.04; text-wrap: balance; margin: 0; }
+p { margin: 0; }
+a { color: inherit; text-underline-offset: 0.2em; }
+:focus-visible { outline: 3px solid var(--cian); outline-offset: 3px; }
+
+.portada { position: relative; isolation: isolate; min-height: min(100svh, 56rem, 56vw); padding: 1.5rem var(--margen) 4rem; display: grid; grid-template-rows: auto 1fr; }
+/* El fondo de la portada: para cambiarlo, cambiar solo estas dos imágenes (computadora aquí, celular abajo) */
+.portada::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, var(--noche), transparent 14%), linear-gradient(90deg, var(--noche) 24%, transparent 58%), url("/assets/first-resonance.webp") 50% 50% / cover no-repeat, var(--noche); }
+.marca { position: relative; justify-self: start; width: min(37rem, 38vw); margin-left: -0.35rem; border-radius: 14px; }
+.marca canvas { position: absolute; left: 40.73%; top: -1.92%; width: 16.96%; aspect-ratio: 1; }
+.marca img { display: block; width: 100%; height: auto; }
+.entrada { align-self: center; max-width: min(37rem, 34vw); padding-top: 2.5rem; }
+h1 { font-size: clamp(3rem, 5.2vw, 5.4rem); letter-spacing: -0.01em; }
+h1 span { display: block; color: #ffd21f; }
+.bajada { margin-top: 1.4rem; font-size: 1.2rem; max-width: 34rem; }
+
+.avance { margin-top: 1.4rem; font-size: 1.2rem; font-weight: 800; color: #ffd21f; }
+.botones { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.6rem; margin-top: 1.8rem; }
+button, .boton { display: inline-flex; align-items: center; justify-content: center; min-height: 3.25rem; padding: 0.6rem 1.5rem; border: 0; border-radius: 999px; background: linear-gradient(95deg, #8a1fc4, #e0006f 55%, #e2430c); color: #fff; font: inherit; font-weight: 800; text-decoration: none; cursor: pointer; }
+button:hover, .boton:hover { filter: brightness(1.12); }
+button:disabled { opacity: 0.65; cursor: progress; }
+.liga { min-height: 2.75rem; display: inline-flex; align-items: center; font-weight: 800; }
+
+h2 { font-size: clamp(2.2rem, 4.5vw, 3.4rem); }
+.trae { padding: clamp(4rem, 7vw, 6rem) var(--margen) clamp(2rem, 4vw, 3rem); }
+.trae .bajada, .redes .bajada { max-width: 44rem; }
+.rizoma { position: relative; isolation: isolate; list-style: none; margin: 5rem 0 0; padding: 0; height: 64rem; }
+.rizoma > svg { position: absolute; inset: 0; z-index: -1; overflow: visible; pointer-events: none; }
+.nodo { --r: 7rem; position: absolute; width: min(15rem, 21%); translate: -50% 0; display: grid; justify-items: center; text-align: center; }
+.bola { position: relative; width: var(--r); height: var(--r); min-height: 0; padding: 0; border: 2px solid var(--c); border-radius: 50%; color: var(--c); background: radial-gradient(circle at 34% 28%, color-mix(in srgb, var(--c) 42%, #0b0618), color-mix(in srgb, var(--c) 12%, #0b0618) 68%); box-shadow: 0 0 2.2rem color-mix(in srgb, var(--c) 32%, transparent); transition: scale 0.25s; }
+.bola:hover { filter: none; }
+.bola b { display: grid; place-items: center; font: 800 calc(var(--r) * 0.42)/1 "Fira Condensed", "Arial Narrow", "Noto Sans Hebrew", sans-serif; }
+.bola svg { width: calc(var(--r) * 0.46); height: calc(var(--r) * 0.46); fill: currentColor; }
+.bola img { display: block; width: calc(var(--r) * 0.68); height: auto; }
+.dato { margin-top: 0.7rem; padding: 0 0.2rem; background: var(--noche); box-shadow: 0 0 1.1rem 0.3rem var(--noche); }
+.dato h3 { font: 800 1.15rem/1.3 Nunito, sans-serif; }
+.dato p { color: var(--suave); line-height: 1.45; }
+.dato ul { list-style: none; margin: 0.3rem 0 0; padding: 0; color: var(--papel); font-weight: 600; line-height: 1.4; }
+.dato li + li { margin-top: 0.35rem; }
+.raiz path, .raiz circle, .bola, .dato { transition: opacity 0.3s; }
+.raiz .hebra { fill: none; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 2.4s ease-out, opacity 0.3s; }
+.brotada .raiz .hebra { stroke-dashoffset: 0; }
+.pulso { fill: none; stroke: #fff8e8; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 0.02 0.98; opacity: 0; }
+.con-foco .raiz:not(.viva) { opacity: 0.16; }
+.con-foco .nodo:not(.vivo) { opacity: 0.35; }
+.raiz, .nodo { transition: opacity 0.3s; }
+.viva .pulso { opacity: 0.9; animation: savia 2.6s linear infinite; }
+@keyframes savia { to { stroke-dashoffset: -1; } }
+.nodo.foco { z-index: 2; }
+.nodo.foco .bola { scale: 1.08; }
+
+/* Los siete alrededor del prisma */
+.n-ciencia { left: 30%; top: 0rem; }
+.n-filosofia { left: 70%; top: 0rem; }
+.n-espiritualidad { left: 91%; top: 17rem; }
+.n-simbolos { left: 77%; top: 38rem; }
+.n-frecuencias { left: 50%; top: 43rem; }
+.n-naturaleza { left: 23%; top: 38rem; }
+.n-tecnologia { left: 9%; top: 17rem; }
+.n-convergencia { left: 50%; top: 14.5rem; }
+.n-filosofia b { font-size: calc(var(--r) * 0.34); letter-spacing: 0.04em; }
+.n-convergencia .bola { border: 0; background: radial-gradient(circle, rgb(138 60 255 / 0.4), transparent 70%); box-shadow: none; }
+.n-convergencia .bola canvas, .n-convergencia .bola img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.dato li { position: relative; }
+
+.cielo { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; mask-image: linear-gradient(transparent, #000 7rem, #000 calc(100% - 5rem), transparent); }
+.cielo svg { position: absolute; inset: 0; will-change: transform; overflow: visible; }
+.trazo { fill: none; stroke: #ffc95c; stroke-width: 1.3; opacity: 0.55; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 3.2s ease-out 0.3s; }
+.vista .trazo { stroke-dashoffset: 0; }
+.titila { animation: titilar 6s ease-in-out infinite; animation-play-state: paused; }
+.a-la-vista .titila { animation-play-state: running; }
+@keyframes titilar { 50% { opacity: 0.25; } }
+
+/* Entre secciones: dos arcos del color del anillo que se mecen y una luz que los recorre */
+.horizonte { position: relative; z-index: 1; height: 0; pointer-events: none; }
+.horizonte svg { position: absolute; left: 0; top: -3.75rem; width: 100%; height: 7.5rem; overflow: visible; }
+.horizonte path { fill: none; stroke: url(#arco); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.onda { opacity: 0.75; transform-origin: 50% 50%; animation: mecer 11s ease-in-out infinite alternate paused; }
+.onda.dos { opacity: 0.35; animation-duration: 15s; animation-direction: alternate-reverse; }
+.horizonte .luz { stroke: #fff8e8; stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 0.012 1.988; stroke-dashoffset: 0.012; filter: drop-shadow(0 0 4px #ffd98a) drop-shadow(0 0 10px #ff9ad0); transform-origin: 50% 50%; animation: mecer 11s ease-in-out infinite alternate paused, recorrer 9s linear infinite paused; }
+.a-la-vista .onda, .a-la-vista .luz { animation-play-state: running; }
+@keyframes mecer { from { transform: scaleY(0.55); } to { transform: scaleY(1.15); } }
+@keyframes recorrer { from { stroke-dashoffset: 0.012; } to { stroke-dashoffset: -1; } }
+
+/* El cursor de prisma (js/cursor.js) */
+.con-prisma, .con-prisma *:not(input) { cursor: none !important; }
+.prisma-cursor { position: fixed; left: 0; top: 0; z-index: 100; width: 100px; height: 100px; pointer-events: none; opacity: 0; transition: opacity 0.15s; }
+.chispa { position: fixed; z-index: 99; width: var(--t); height: var(--t); pointer-events: none; background: currentColor; clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%); }
+
+.actual:empty { min-height: 30rem; }
+.dibujo { display: block; background: var(--color); border-radius: 14px; overflow: hidden; }
+.dibujo img { display: block; width: 100%; height: auto; mix-blend-mode: multiply; }
+.portada-mes img { display: block; width: 100%; height: auto; border-radius: 14px; }
+.actual > .dibujo { background: conic-gradient(from 8deg at 50% 32%, #ffb52e 0 40deg, #f0518f 0 82deg, #a566dd 0 128deg, #45a9e6 0 170deg, #35bfa5 0 214deg, #a9cc4a 0 256deg, #ff8a3c 0 306deg, #f2674f 0); }
+.actual h2 { font-size: clamp(3rem, 6vw, 4.6rem); }
+.arcano { font-size: 1.2rem; font-weight: 700; color: #ffd21f; margin: 0.3rem 0 1.4rem; }
+.aviso { font-weight: 700; }
+
+.semanas { list-style: none; margin: 2.2rem 0 0; padding: 0; border-top: 2px solid currentColor; }
+.semanas li { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr) auto; gap: 0.3rem 1.2rem; align-items: center; padding: 1rem 0; border-bottom: 1px solid rgb(255 248 232 / 0.3); }
+.fecha { font-weight: 800; line-height: 1.25; white-space: nowrap; }
+.semanas .estado { font-size: 0.95rem; display: grid; justify-items: end; }
+.semanas a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 800; color: #ffd21f; }
+
+.novedades { position: relative; padding: clamp(4rem, 7vw, 6rem) var(--margen); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.5rem clamp(2rem, 6vw, 5rem); align-items: end; }
+form label { font-weight: 700; }
+.renglon { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.4rem; }
+input[type="email"] { flex: 1 1 15rem; min-width: 0; min-height: 3.25rem; padding: 0 1rem; border: 2px solid var(--papel); border-radius: 999px; background: var(--papel); color: var(--tinta); font: inherit; }
+input::placeholder { color: #6e6580; }
+input[aria-invalid="true"] { border-color: #ff7a59; }
+.trampa { position: absolute; left: -9999px; }
+.nota { margin-top: 0.9rem; font-size: 0.95rem; color: var(--suave); max-width: 33rem; }
+.mensaje:not(:empty) { margin-top: 1.2rem; padding: 0.9rem 1.1rem; border-radius: 8px; background: var(--papel); color: var(--tinta); font-weight: 700; }
+.mensaje.error { background: #ffd9cc; }
+.mensaje { grid-column: 1 / -1; }
+
+.redes { position: relative; isolation: isolate; padding: clamp(4rem, 7vw, 6rem) var(--margen) clamp(9rem, 16vw, 14rem); background: linear-gradient(var(--noche), transparent 16%, transparent 78%, var(--noche)), radial-gradient(55% 60% at 80% 33%, rgb(91 31 168 / 0.5), transparent), radial-gradient(45% 55% at 12% 72%, rgb(27 63 160 / 0.42), transparent), radial-gradient(45% 42% at 55% 96%, rgb(163 16 110 / 0.36), transparent), #07031a; }
+.redes .bajada { max-width: 44rem; }
+.redes ul { list-style: none; margin: 1.6rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15.5rem), 1fr)); gap: 0.4rem 1.6rem; }
+.redes a { display: flex; align-items: center; gap: 0.9rem; min-height: 3.5rem; text-decoration: none; }
+.redes a:hover strong { color: #ffd21f; }
+.redes ul svg { flex: none; width: 1.9rem; height: 1.9rem; fill: #ffd21f; }
+.redes strong { display: block; line-height: 1.2; }
+.redes span { line-height: 1.35; color: var(--suave); }
+.redes strong { color: var(--papel); }
+
+.pie a { margin-left: 1.2rem; }
+.pie { padding: 2rem var(--margen) 3rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.6rem 2rem; color: var(--suave); }
+
+/* Pantallas angostas: el texto arriba y la imagen debajo */
+@media (max-width: 70rem) {
+  .portada { min-height: 0; padding-bottom: 88vw; }
+  .portada::before { background: linear-gradient(0deg, var(--noche), transparent 5rem), linear-gradient(180deg, var(--noche) calc(100% - 96vw), transparent calc(100% - 60vw)), url("/assets/first-resonance.webp") 72% 100% / auto 100vw no-repeat, var(--noche); }
+  .entrada { max-width: 37rem; }
+  .marca { width: min(37rem, 100%); }
+}
+@media (max-width: 62rem) {
+  .rizoma { height: auto; display: grid; gap: 2.2rem; margin-top: 3rem; }
+  .n-convergencia { --r: 8.6rem !important; }
+  .nodo { position: relative; left: auto !important; top: auto !important; translate: none; width: auto; grid-template-columns: 8.4rem minmax(0, 1fr); gap: 0.9rem; align-items: start; text-align: left; }
+  .nodo .bola { scale: 0.82; justify-self: start; }
+  .nodo.foco .bola { scale: 0.9; }
+  .nodo:nth-child(3n + 2) .bola { justify-self: end; }
+  .nodo:nth-child(3n) .bola { justify-self: center; }
+  .dato { margin: 0; padding: 1.1rem 0 0; background: none; box-shadow: none; justify-self: start; }
+}
+@media (max-width: 46rem) {
+  .novedades { grid-template-columns: minmax(0, 1fr); }
+  .renglon button { flex: 1 1 100%; }
+  .horizonte svg { top: -1.9rem; height: 3.8rem; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .titila, .horizonte path { animation: none !important; } .trazo, .raiz .hebra { transition: none; } .viva .pulso { animation: none; opacity: 0; } }
+
+/* Página 404: Lestat y el rizoma desconectado */
+.perdida .portada { min-height: max(calc(100svh - 3.5rem), min(56rem, 50vw)); }
+.perdida .portada::before { background: linear-gradient(0deg, var(--noche), transparent 14%), url("/assets/404.webp") 100% 0 / min(100%, 120rem) auto no-repeat, var(--cielo); }
+.perdida h1 span { font-size: 1.9em; line-height: 0.9; }
+@media (max-width: 70rem) {
+  .perdida .portada { min-height: 0; padding-bottom: 90vw; }
+  .perdida .portada::before { background: linear-gradient(0deg, var(--noche), transparent 4rem), linear-gradient(180deg, var(--cielo) calc(100% - 88vw), transparent calc(100% - 76vw)), url("/assets/404-celular.webp") 50% 100% / 100% auto no-repeat, var(--cielo); }
+}
+.texto { max-width: 42rem; margin: 0 auto; padding: 3rem 1.25rem 5rem; }
+.texto h1 { font-size: 2.4rem; margin: 1.6rem 0 1.2rem; }
+.texto h2 { font-size: 1.35rem; margin: 2rem 0 0.4rem; }

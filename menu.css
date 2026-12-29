@@ -1,11 +1,32 @@
-/* Menú superior de solarisfractal.com. Se carga después de css/styles.css. */
+/* Menú superior de Solaris Fractal. El mismo archivo en solarisfractal.com, agenda y tarot:
+   si cambia en uno, copiarlo a los otros dos. */
+/* Al saltar a una sección, el título queda debajo del menú fijo y no tapado */
+html {
+  scroll-padding-top: 4.5rem;
+}
+
+.menu {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 1rem;
+  min-height: 3.5rem;
+  padding: 0 max(1.25rem, 5vw);
+  background: #05060d;
+  color: #fff8e8;
+  font-size: 1.0625rem;
+  line-height: 1.2;
+}
+
 .menu ul {
   display: flex;
+  gap: 2.2rem;
   margin: 0;
-  padding: 0 0.5rem;
+  padding: 0;
   list-style: none;
-  border: 1px solid rgba(255, 241, 208, 0.2);
-  background: rgba(5, 6, 13, 0.82);
 }
 
 .menu a,
@@ -14,22 +35,20 @@
   display: flex;
   align-items: center;
   gap: 0.55rem;
-  min-height: 3.25rem;
-  padding: 0 1.15rem;
-  color: var(--warm-white);
-  font-size: 1rem;
-  font-weight: 600;
+  min-height: 3.5rem;
+  color: inherit;
+  font-weight: 700;
   text-decoration: none;
   white-space: nowrap;
 }
 
-/* La línea toma los colores del anillo del logo */
+/* La línea lleva los colores del anillo del logo */
 .menu a::after {
   content: "";
   position: absolute;
-  inset: auto 1.15rem 0.7rem;
+  inset: auto 0 0.75rem;
   height: 2px;
-  background: linear-gradient(90deg, var(--solar-amber), var(--hot-magenta), var(--electric-cyan));
+  background: linear-gradient(90deg, #ffd21f, #ff3d8b, #35cbe0);
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 0.25s ease-out;
@@ -41,85 +60,127 @@
   transform: scaleX(1);
 }
 
-.menu a:focus-visible {
-  outline: 2px solid var(--solar-amber);
-  outline-offset: -4px;
+.menu a:focus-visible,
+.menu-boton:focus-visible {
+  outline: 3px solid #35cbe0;
+  outline-offset: 2px;
 }
 
 .menu .inactivo {
-  color: rgba(255, 241, 208, 0.62);
+  color: #a79fb5;
   cursor: default;
 }
 
 .menu .inactivo small {
-  padding: 0.12rem 0.4rem;
-  border: 1px solid rgba(255, 241, 208, 0.3);
-  font-size: 0.75rem;
-  font-weight: 500;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid #5d5570;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
 }
 
-/* «Cartografía en construcción» acompaña ahora a «Próximamente» */
-.avance {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.6rem 1.6rem;
-  margin-bottom: 1.25rem;
+.menu-aqui,
+.menu-boton {
+  display: none;
 }
 
-.avance .eyebrow {
-  margin: 0;
-}
-
-@media (max-width: 760px) {
-  /* El título era más ancho que el celular y recortaba el lado derecho de la página */
-  .hero {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  h1 {
-    font-size: clamp(2.5rem, 13.2vw, 5rem);
-  }
-
-  .brand-lockup {
-    flex-direction: column;
-    gap: 1.1rem;
-  }
-
+@media (max-width: 48rem) {
   .menu {
-    width: 100%;
+    justify-content: space-between;
   }
+
+  .menu-aqui {
+    display: block;
+    margin: 0;
+    font-weight: 700;
+  }
+
+  /* El prisma parte la luz en tres rayos: esas son las tres líneas de la hamburguesa */
+  .menu-boton {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    min-width: 4.75rem;
+    min-height: 3rem;
+    margin-right: -0.5rem;
+    padding: 0 0.5rem;
+    border: 0;
+    border-radius: 14px;
+    background: none;
+    cursor: pointer;
+  }
+
+  .menu-boton img {
+    display: block;
+    width: 2.3rem;
+    height: auto;
+  }
+
+  .rayos {
+    display: grid;
+    gap: 0.36rem;
+    width: 1.65rem;
+    margin-left: -0.15rem;
+  }
+
+  .rayos i {
+    height: 3px;
+    border-radius: 3px;
+    background: #ffd21f;
+    transform-origin: left;
+    transition: transform 0.25s ease-out;
+  }
+
+  .rayos i:nth-child(2) { background: #ff3d8b; }
+  .rayos i:nth-child(3) { background: #35cbe0; }
+
+  [aria-expanded="true"] .rayos i:nth-child(1) { transform: rotate(-24deg); }
+  [aria-expanded="true"] .rayos i:nth-child(3) { transform: rotate(24deg); }
 
   .menu ul {
-    justify-content: space-between;
-    padding: 0;
+    position: absolute;
+    inset: 100% 0 auto;
+    display: none;
+    padding: 0.25rem max(1.25rem, 5vw) 1.25rem;
+    background: #05060d;
+    box-shadow: 0 1.5rem 2rem rgb(5 6 13 / 0.7);
+    max-height: calc(100dvh - 3.5rem);
+    overflow-y: auto;
+  }
+
+  .menu [aria-expanded="true"] + ul {
+    display: block;
+  }
+
+  .menu li + li {
+    border-top: 1px solid #2b2440;
   }
 
   .menu a,
   .menu .inactivo {
-    gap: 0.35rem;
-    padding: 0 clamp(0.5rem, 2.8vw, 1.15rem);
-    font-size: 0.95rem;
+    width: fit-content;
+    font-size: 1.25rem;
+  }
+
+  .menu li a {
+    min-width: 50%;
   }
 
   .menu a::after {
-    inset-inline: clamp(0.5rem, 2.8vw, 1.15rem);
-  }
-
-  .avance .status {
-    max-width: none;
-    text-align: left;
+    right: auto;
+    width: 2.5rem;
   }
 }
 
-@media (max-width: 350px) {
-  .menu a,
-  .menu .inactivo {
-    padding-inline: 0.45rem;
-    font-size: 0.875rem;
-  }
+/* Sin JavaScript no hay botón: los enlaces quedan a la vista */
+@media (max-width: 48rem) and (scripting: none) {
+  .menu-aqui, .menu-boton { display: none; }
+  .menu ul { position: static; display: flex; flex-wrap: wrap; gap: 0 1.4rem; padding: 0; box-shadow: none; }
+  .menu li + li { border: 0; }
+  .menu a, .menu .inactivo { font-size: 1rem; }
+  .menu li a { min-width: 0; }
+}
 
-  .menu a::after {
-    inset-inline: 0.45rem;
-  }
+@media (prefers-reduced-motion: reduce) {
+  .menu a::after, .rayos i { transition: none; }
 }
