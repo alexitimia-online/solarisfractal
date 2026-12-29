@@ -13,6 +13,7 @@
     <link rel="icon" type="image/png" href="assets/favicon.png" />
     <link rel="apple-touch-icon" href="assets/favicon.png" />
     <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="menu.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -55,14 +56,25 @@
             width="256"
             height="256"
           />
-          <p class="status">
-            <span aria-hidden="true"></span>
-            Cartografía en construcción
-          </p>
+          <nav class="menu" aria-label="Principal">
+            <ul>
+              <li><a href="/" aria-current="page">Inicio</a></li>
+              <li><a href="https://agenda.solarisfractal.com">Agenda</a></li>
+              <li><a href="https://tarot.solarisfractal.com">Tarot</a></li>
+              <!-- Para activar la app, cambiar el span por: <a href="https://solarisfractal.app">App</a> -->
+              <li><span class="inactivo">App <small>pronto</small></span></li>
+            </ul>
+          </nav>
         </header>
 
         <div class="hero-copy">
-          <p class="eyebrow">Próximamente</p>
+          <div class="avance">
+            <p class="eyebrow">Próximamente</p>
+            <p class="status">
+              <span aria-hidden="true"></span>
+              Cartografía en construcción
+            </p>
+          </div>
           <h1 id="coming-soon-title">La verdad está en las convergencias.</h1>
           <p class="intro">
             Estamos construyendo un espacio para explorar convergencias fractales
