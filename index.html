@@ -10,17 +10,14 @@
     />
     <meta name="theme-color" content="#05060d" />
     <link rel="canonical" href="https://solarisfractal.com/" />
-    <link rel="icon" type="image/png" href="assets/favicon.png" />
-    <link rel="apple-touch-icon" href="assets/favicon.png" />
+    <link rel="icon" type="image/png" href="/assets/favicon.png" />
+    <link rel="apple-touch-icon" href="/assets/favicon.png" />
     <link rel="preload" href="/fuentes/fira.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/inicio.css?v=1" />
-    <link rel="stylesheet" href="/menu.css?v=3" />
-    <script src="/menu.js?v=2" type="module"></script>
-    <script src="/js/logo.js?v=1" type="module"></script>
-    <script src="/js/cielo.js?v=1" type="module"></script>
-    <script src="/js/rizoma.js?v=1" type="module"></script>
-    <script src="/js/novedades.js?v=1" type="module"></script>
-    <script src="/js/cursor.js?v=1" type="module"></script>
+    <link rel="stylesheet" href="/inicio.css?v=2" />
+    <script src="/js/logo.js?v=2" type="module"></script>
+    <script src="/js/cielo.js?v=2" type="module"></script>
+    <script src="/js/rizoma.js?v=2" type="module"></script>
+    <script src="/js/cursor.js?v=2" type="module"></script>
 
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_MX" />
@@ -40,6 +37,13 @@
     <meta name="twitter:title" content="Solaris Fractal — Próximamente" />
     <meta name="twitter:description" content="La verdad está en las convergencias." />
     <meta name="twitter:image" content="https://solarisfractal.com/compartir-lestat.jpg" />
+    <link rel="stylesheet" href="/menu.css?v=4" />
+    <link rel="stylesheet" href="/pie.css?v=4" />
+    <script src="/menu.js?v=4" type="module"></script>
+    <script src="/pie.js?v=4" type="module"></script>
+    <link rel="alternate" hreflang="es" href="https://solarisfractal.com/" />
+    <link rel="alternate" hreflang="en" href="https://solarisfractal.com/en/" />
+    <link rel="alternate" hreflang="x-default" href="https://solarisfractal.com/" />
   </head>
   <body>
     <nav class="menu" aria-label="Solaris Fractal">
@@ -49,8 +53,9 @@
         <li><a href="/" aria-current="page">Inicio</a></li>
         <li><a href="https://agenda.solarisfractal.com/">Agenda</a></li>
         <li><a href="https://tarot.solarisfractal.com/">Tarot</a></li>
-        <!-- Para activar la app, cambiar el span por: <a href="https://solarisfractal.app">App</a> -->
-        <li><span class="inactivo">App <small>pronto</small></span></li>
+        <li><a href="https://solarisfractal.app/">App</a></li>
+        <li><span class="inactivo">Shop <small>pronto</small></span></li>
+        <li class="idioma"><a href="/en/" hreflang="en" lang="en">English</a></li>
       </ul>
     </nav>
     <svg width="0" height="0" style="position:absolute" aria-hidden="true"><linearGradient id="arco" gradientUnits="userSpaceOnUse" x1="0" x2="1600"><stop offset="0" stop-color="#ffd21f" stop-opacity="0" /><stop offset=".2" stop-color="#ffb52e" /><stop offset=".45" stop-color="#ff3d8b" /><stop offset=".65" stop-color="#a14bff" /><stop offset=".85" stop-color="#35cbe0" /><stop offset="1" stop-color="#35cbe0" stop-opacity="0" /></linearGradient></svg>
@@ -104,25 +109,28 @@
           </li>
         </ul>
       </section>
+    </main>
+
+    <footer class="pie-solaris">
       <div class="horizonte" aria-hidden="true"><svg viewBox="0 0 1600 120" preserveAspectRatio="none"><path class="onda" pathLength="1" d="M0 70C300 10 560 20 800 60S1320 120 1600 50" /><path class="onda dos" pathLength="1" d="M0 50C280 110 540 100 800 60S1300 0 1600 70" /></svg></div>
-      <section class="novedades" id="novedades">
+      <section class="pie-novedades" id="novedades">
         <div>
-          <h2>Que las coincidencias te encuentren</h2>
+          <h2>Que las sincronicidades te encuentren</h2>
           <p class="bajada">Déjanos tu correo y te avisamos cuando haya algo nuevo en Solaris: tarot, agenda, cursos y la app que lo va a juntar todo.</p>
         </div>
-        <form id="formulario" novalidate>
-          <label for="correo">Tu correo</label>
-          <div class="renglon">
-            <input id="correo" name="correo" type="email" autocomplete="email" inputmode="email" placeholder="nombre@correo.com" required aria-describedby="nota mensaje" />
+        <form id="pie-formulario" novalidate>
+          <label for="pie-correo">Tu correo</label>
+          <div class="pie-renglon">
+            <input id="pie-correo" name="correo" type="email" autocomplete="email" inputmode="email" placeholder="nombre@correo.com" required aria-describedby="pie-nota pie-mensaje" />
             <button type="submit">Quiero novedades</button>
           </div>
-          <div class="trampa" aria-hidden="true"><label>Apellido <input name="apellido" tabindex="-1" autocomplete="off" /></label></div>
-          <p id="nota" class="nota">Te llega un correo de bienvenida con un botón para confirmar. Puedes darte de baja cuando quieras. <a href="/privacidad">Cómo cuidamos tu correo</a></p>
+          <div class="pie-trampa" aria-hidden="true"><label>Apellido <input name="apellido" tabindex="-1" autocomplete="off" /></label></div>
+          <p id="pie-nota" class="pie-nota">Te llega un correo de bienvenida con un botón para confirmar. Puedes darte de baja cuando quieras. <a href="https://solarisfractal.com/privacidad">Cómo cuidamos tu correo</a></p>
         </form>
-        <p id="mensaje" class="mensaje" role="status"></p>
+        <p id="pie-mensaje" class="pie-mensaje" role="status"></p>
       </section>
       <div class="horizonte" aria-hidden="true"><svg viewBox="0 0 1600 120" preserveAspectRatio="none"><path class="onda" pathLength="1" d="M0 70C300 10 560 20 800 60S1320 120 1600 50" /><path class="onda dos" pathLength="1" d="M0 50C280 110 540 100 800 60S1300 0 1600 70" /></svg></div>
-      <section class="redes">
+      <section class="pie-redes">
         <div id="cielo-redes" class="cielo" aria-hidden="true"></div>
         <h2>Síguenos, que esto apenas se abre</h2>
         <p class="bajada">Lo que vamos encontrando lo contamos por aquí:</p>
@@ -134,11 +142,10 @@
           <li><a href="https://open.spotify.com/artist/7yPh4PJylpsFY5pio0n7DA" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z" /></svg><span><strong>Spotify</strong> Solaris Fractal</span></a></li>
         </ul>
       </section>
-    </main>
-
-    <footer class="pie">
-      <p>Una nueva forma de observar el patrón.</p>
-      <p>Este viaje promete turbulencia. <a href="/privacidad">Privacidad</a></p>
+      <div class="pie-cierre">
+        <p>Una nueva forma de observar el patrón.</p>
+        <p>Este viaje promete turbulencia. <a href="/privacidad">Privacidad</a></p>
+      </div>
     </footer>
   </body>
 </html>

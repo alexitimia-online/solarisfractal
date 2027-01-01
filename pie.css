@@ -1,0 +1,39 @@
+/* Pie de página estándar de Solaris Fractal: novedades, redes y cierre. El mismo archivo en
+   solarisfractal.com, agenda y tarot: si cambia en uno, copiarlo a los otros dos. */
+.pie-solaris { --m: clamp(1.25rem, 5vw, 5rem); --claro: #fff8e8; --tenue: #cfc6dd; display: block; min-height: 0; padding: 0; background: #05060d; color: var(--claro); font: 400 1.0625rem/1.6 Nunito, system-ui, sans-serif; }
+.pie-solaris h2 { margin: 0; font: 800 clamp(2.2rem, 4.5vw, 3.4rem)/1.04 "Fira Condensed", "Arial Narrow", sans-serif; text-wrap: balance; }
+.pie-solaris p { margin: 0; }
+.pie-solaris .bajada { margin-top: 1.4rem; font-size: 1.2rem; max-width: 34rem; }
+
+.pie-novedades { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.5rem clamp(2rem, 6vw, 5rem); align-items: end; padding: clamp(4rem, 7vw, 6rem) var(--m); }
+.pie-novedades form { margin: 0; }
+.pie-novedades label { font-weight: 700; }
+.pie-renglon { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.4rem; }
+.pie-renglon input { flex: 1 1 15rem; min-width: 0; min-height: 3.25rem; padding: 0 1rem; border: 2px solid var(--claro); border-radius: 999px; background: var(--claro); color: #1b1130; font: inherit; }
+.pie-renglon input::placeholder { color: #6e6580; }
+.pie-renglon input[aria-invalid="true"] { border-color: #ff7a59; }
+.pie-renglon button { display: inline-flex; align-items: center; justify-content: center; min-height: 3.25rem; padding: 0.6rem 1.5rem; border: 0; border-radius: 999px; background: linear-gradient(95deg, #8a1fc4, #e0006f 55%, #e2430c); color: #fff; font: inherit; font-weight: 800; cursor: pointer; }
+.pie-renglon button:hover { filter: brightness(1.12); }
+.pie-renglon button:disabled { opacity: 0.65; cursor: progress; }
+.pie-trampa { position: absolute; left: -9999px; }
+.pie-solaris .pie-nota { margin-top: 0.9rem; font-size: 0.95rem; color: var(--tenue); max-width: 33rem; }
+.pie-mensaje { grid-column: 1 / -1; }
+.pie-solaris .pie-mensaje:not(:empty) { margin-top: 1.2rem; padding: 0.9rem 1.1rem; border-radius: 8px; background: var(--claro); color: #1b1130; font-weight: 700; }
+.pie-solaris .pie-mensaje.error { background: #ffd9cc; }
+
+.pie-redes { position: relative; isolation: isolate; padding: clamp(4rem, 7vw, 6rem) var(--m) clamp(9rem, 16vw, 14rem); background: linear-gradient(#05060d, transparent 16%, transparent 78%, #05060d), radial-gradient(55% 60% at 80% 33%, rgb(91 31 168 / 0.5), transparent), radial-gradient(45% 55% at 12% 72%, rgb(27 63 160 / 0.42), transparent), radial-gradient(45% 42% at 55% 96%, rgb(163 16 110 / 0.36), transparent), #07031a; }
+.pie-redes .bajada { max-width: 44rem; }
+.pie-redes ul { list-style: none; margin: 1.6rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15.5rem), 1fr)); gap: 0.4rem 1.6rem; }
+.pie-redes a { display: flex; align-items: center; gap: 0.9rem; min-height: 3.5rem; color: inherit; text-decoration: none; }
+.pie-redes a:hover strong { color: #ffd21f; }
+.pie-redes ul svg { flex: none; width: 1.9rem; height: 1.9rem; fill: #ffd21f; }
+.pie-redes span { line-height: 1.35; color: var(--tenue); }
+.pie-redes strong { display: block; line-height: 1.2; color: var(--claro); }
+
+.pie-cierre { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.6rem 2rem; padding: 2rem var(--m) 3rem; color: var(--tenue); }
+.pie-cierre a { margin-left: 1.2rem; color: inherit; text-underline-offset: 0.2em; }
+
+@media (max-width: 46rem) {
+  .pie-novedades { grid-template-columns: minmax(0, 1fr); }
+  .pie-renglon button { flex: 1 1 100%; }
+}

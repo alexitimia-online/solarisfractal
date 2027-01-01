@@ -103,6 +103,7 @@ const alCambiar = new ResizeObserver((lista) => {
 })
 function cielo(id, semilla, figuras) {
   const nodo = document.getElementById(id)
+  if (!nodo) return
   cielos.push({ nodo, semilla, figuras })
   alCambiar.observe(nodo)
   visibles.observe(nodo)

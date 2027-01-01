@@ -79,6 +79,12 @@ html {
   font-weight: 600;
 }
 
+/* Cambio de idioma: va al final del menú */
+.menu .idioma a {
+  gap: 0;
+  color: #ffd21f;
+}
+
 .menu-aqui,
 .menu-boton {
   display: none;

@@ -2,6 +2,14 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://solarisfractal.com/</loc>
-    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://solarisfractal.com/en/</loc>
+  </url>
+  <url>
+    <loc>https://solarisfractal.com/privacidad</loc>
+  </url>
+  <url>
+    <loc>https://solarisfractal.com/en/privacy</loc>
   </url>
 </urlset>
