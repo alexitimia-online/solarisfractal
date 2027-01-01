@@ -1,6 +1,6 @@
 // Comentarios del blog de solarisfractal.com mientras sale solarisfractal.app.
 // Se entra con Google o Facebook; solo se guardan el nombre público y una clave que no deja ver la cuenta. Ni correo ni foto.
-// Variables en Netlify: COMENTARIOS_SECRETO (letras al azar), COMENTARIOS_ADMIN (correos de Google que revisan, con comas),
+// Variables en Netlify: COMENTARIOS_ADMIN (correos de Google que revisan, con comas),
 // GOOGLE_ID y GOOGLE_SECRETO, FACEBOOK_ID y FACEBOOK_SECRETO. Sin las de una red, su botón no sale; sin ninguna, no sale la caja.
 import { createHash, createHmac, randomBytes, timingSafeEqual } from "node:crypto"
 import { getStore } from "../lib/blobs.mjs"
@@ -13,7 +13,16 @@ const ID = /^[a-z0-9]{6,12}-[\w-]{8}$/
 const VOLVER = /^\/(?:en\/)?blog(?:\/[a-z0-9-]*)?$/
 const almacen = () => globalThis.ALMACEN_DE_PRUEBA ?? getStore({ name: "comentarios-blog", consistency: "strong" })
 
-const sello = (t) => createHmac("sha256", V("COMENTARIOS_SECRETO")).update(t).digest("base64url")
+// La llave que firma las sesiones se crea sola la primera vez y vive en el almacén del sitio. Si se borra, cada quien pierde el dominio de sus comentarios.
+let llave = ""
+async function prepara() {
+  if (llave || !redes().length) return
+  const a = almacen(), lee = async () => (await a.get("llave", { type: "json" }))?.k || ""
+  llave = await lee()
+  if (!llave) { await a.setJSON("llave", { k: randomBytes(32).toString("hex") }, { onlyIfNew: true }); llave = await lee() }
+  if (llave.length < 32) throw new Error("comentarios: falta la llave")
+}
+const sello = (t) => createHmac("sha256", llave || randomBytes(32)).update(t).digest("base64url")
 const firma = (d) => { const t = Buffer.from(JSON.stringify(d)).toString("base64url"); return `${t}.${sello(t)}` }
 const abre = (v) => {
   const [t, s] = (v || "").split("."), b = Buffer.from(s || ""), c = Buffer.from(sello(t || ""))
@@ -25,7 +34,7 @@ const galleta = (req, n) => (req.headers.get("cookie") || "").split(/;\s*/).find
 const pon = (n, v, seg) => `${n}=${v}; Path=/; Max-Age=${seg}; HttpOnly; Secure; SameSite=Lax`
 const json = (d, status = 200, h = {}) => Response.json(d, { status, headers: { "cache-control": "no-store", ...h } })
 const va = (a, galletas = []) => { const h = new Headers({ location: a, "cache-control": "no-store" }); galletas.forEach((g) => h.append("set-cookie", g)); return new Response(null, { status: 302, headers: h }) }
-const redes = () => (V("COMENTARIOS_SECRETO").length < 32 ? [] : [["google", "GOOGLE"], ["facebook", "FACEBOOK"]].filter(([, n]) => V(n + "_ID") && V(n + "_SECRETO")).map(([r]) => r))
+const redes = () => [["google", "GOOGLE"], ["facebook", "FACEBOOK"]].filter(([, n]) => V(n + "_ID") && V(n + "_SECRETO")).map(([r]) => r)
 const sesion = (req) => { const s = abre(galleta(req, "sf_c")); return s?.u ? s : null }
 
 // ---- Entrar
@@ -140,6 +149,7 @@ async function revisar(req) {
 }
 
 export default async (req) => {
+  await prepara()
   const url = new URL(req.url), accion = url.pathname.replace(/^\/api\/comentarios\/?/, "").replace(/\/$/, "")
   if (url.pathname === "/blog/revisar") return revisar(req)
   if (req.method === "GET") {
