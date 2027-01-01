@@ -1,7 +1,8 @@
 /* Blog de solarisfractal.com. Usa las letras, colores y medidas de inicio.css. */
-.blog-cabeza { padding: 1.5rem var(--margen) 3.5rem; }
-.blog-cabeza .marca { display: block; }
-.blog-cabeza h1 { margin-top: clamp(2.5rem, 6vw, 5rem); }
+/* Imagen principal, como en los otros sitios: a la derecha en computadora, debajo del texto en celular. Aquí va completa, sin recortar. */
+.blog-portada { margin-bottom: 2.5rem; }
+@media (min-width: 70.01rem) { .blog-portada .entrada { max-width: min(34rem, 30vw); } }
+.blog-portada::before { inset: 0 0 0 auto; aspect-ratio: 1680 / 1353; background: linear-gradient(0deg, var(--noche), transparent 14%), linear-gradient(90deg, var(--noche) 1%, transparent 26%), url("/blog/img/hilo-rojo.webp") 100% 50% / 100% 100% no-repeat; }
 .campos { display: flex; flex-wrap: wrap; gap: 0.3rem 1.2rem; margin: 0; padding: 0; list-style: none; font-weight: 700; }
 .campos li { display: flex; align-items: center; gap: 0.5rem; }
 .campos li::before { content: ""; width: 0.7rem; height: 0.7rem; border-radius: 50%; background: var(--c); }
@@ -14,7 +15,7 @@
 .ficha .cuando { margin: 0 0 1rem; font-size: 1.0625rem; font-weight: 800; }
 
 /* Las imágenes van siempre en 4:5 y completas */
-.mas { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr)); gap: clamp(3rem, 4.5vw, 4.5rem) clamp(2rem, 4vw, 4rem); max-width: 84rem; margin: 0 auto; padding: 0 var(--margen); }
+.mas { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr)); gap: clamp(3rem, 4.5vw, 4.5rem) clamp(2rem, 4vw, 4rem); padding: 0 var(--margen); }
 .chica { display: block; color: inherit; text-decoration: none; }
 .chica[hidden] { display: none; }
 .chica img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; background: var(--tono); }
@@ -23,7 +24,7 @@
 .chica:hover :is(h2, h3) { text-decoration: underline; text-decoration-thickness: 0.06em; text-underline-offset: 0.14em; }
 .chica:focus-visible { outline-offset: 6px; }
 
-.filtro { max-width: 84rem; margin: 0 auto 2.6rem; padding: 0 var(--margen); }
+.filtro { margin: 0 0 2.6rem; padding: 0 var(--margen); }
 .filtro[hidden] { display: none; }
 .filtro > div { display: flex; flex-wrap: wrap; gap: 0.6rem; }
 .filtro button { min-height: 2.75rem; padding: 0.3rem 1.05rem; border: 1.5px solid var(--c); background: none; color: #fff8e8; font-size: 1.0625rem; font-weight: 700; }
@@ -84,8 +85,12 @@
 .comentarios li.respuesta { margin-left: clamp(1.2rem, 5vw, 3rem); }
 .comentarios .dicho { margin-top: 0.3rem; white-space: pre-line; overflow-wrap: anywhere; }
 .de-casa { color: #ffd21f; }
-.sigue { max-width: 84rem; margin: 0 auto; padding: 0 var(--margen) 1.6rem; }
+.sigue { padding: 0 var(--margen) 1.6rem; }
 
+@media (max-width: 70rem) {
+  .blog-portada { padding-bottom: calc(80.6vw + 1.5rem); margin-bottom: 2rem; }
+  .blog-portada::before { inset: auto 0 0; background: linear-gradient(0deg, var(--noche), transparent 3rem), linear-gradient(180deg, var(--noche), transparent 3rem), url("/blog/img/hilo-rojo-celular.webp") 50% 50% / 100% 100% no-repeat; }
+}
 @media (max-width: 46rem) {
   .ficha { grid-template-columns: minmax(0, 1fr); gap: 1.8rem; padding: 1.8rem 1.25rem 2.4rem; }
   .ficha img { max-width: 24rem; }
