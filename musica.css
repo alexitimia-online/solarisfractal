@@ -1,0 +1,24 @@
+/* El reproductor fijo de Spotify (musica.js). El mismo archivo en los tres sitios de Solaris. */
+.musica { position: absolute; z-index: 5; display: flex; }
+.musica[hidden], .musica-boton[hidden] { display: none !important; }
+.musica-disco { flex: 1; min-width: 0; border-radius: 14px; overflow: hidden; background: #121212; }
+.musica-disco iframe { display: block; width: 100% !important; height: 100% !important; border: 0; }
+.musica-mandos { display: none; }
+.musica.fija { position: fixed; z-index: 60; right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom)); width: min(27rem, calc(100vw - 2rem)); height: 80px; border-radius: 14px; background: #2a1a4c; box-shadow: 0 0.6rem 2.4rem rgb(5 6 13 / 0.8), 0 0 2rem rgb(138 60 255 / 0.35); animation: musica-sube 0.35s ease-out; transition: height 0.3s; }
+.musica.fija.abierta { height: min(26rem, calc(100dvh - 7rem)); }
+.fija .musica-mandos { display: flex; flex-direction: column; justify-content: space-between; width: 3.4rem; }
+.musica-mandos button { all: unset; box-sizing: border-box; display: grid; place-items: center; width: 100%; height: 40px; color: #fff8e8; font: 700 0.9rem/1 Nunito, system-ui, sans-serif; cursor: pointer; }
+.musica-mandos button:first-child { font-size: 1.6rem; }
+.musica-mandos button:hover { color: #ffd21f; }
+.musica-mandos button:focus-visible { outline: 3px solid #35cbe0; outline-offset: -3px; border-radius: 10px; }
+.musica-boton { all: unset; position: fixed; z-index: 15; right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom)); display: inline-flex; align-items: center; gap: 0.5rem; min-height: 3rem; padding: 0 1.2rem 0 1rem; border-radius: 999px; background: #ffd21f; color: #1b1130; font: 800 1rem/1 Nunito, system-ui, sans-serif; cursor: pointer; box-shadow: 0 0.4rem 1.6rem rgb(5 6 13 / 0.6); }
+.musica-boton:hover { background: #fff8e8; }
+.musica-boton:focus-visible { outline: 3px solid #35cbe0; outline-offset: 3px; }
+.musica-boton svg { width: 1.4rem; height: 1.4rem; fill: currentColor; }
+.musica-marco { position: fixed; inset: 0; z-index: 50; width: 100%; height: 100%; border: 0; background: #05060d; }
+.con-marco { overflow: hidden; }
+/* Aire para que el reproductor no tape el final de la página */
+.con-musica body, .en-marco body { padding-bottom: 7rem; background-color: #05060d; }
+@keyframes musica-sube { from { translate: 0 120%; } }
+@media (prefers-reduced-motion: reduce) { .musica.fija { animation: none; transition: none; } }
+@media print { .musica, .musica-boton { display: none; } }

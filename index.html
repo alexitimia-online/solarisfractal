@@ -13,12 +13,12 @@
     <link rel="icon" type="image/png" href="/assets/favicon.png" />
     <link rel="apple-touch-icon" href="/assets/favicon.png" />
     <link rel="preload" href="/fuentes/fira.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/inicio.css?v=3" />
+    <link rel="stylesheet" href="/inicio.css?v=4" />
     <script src="/js/logo.js?v=2" type="module"></script>
     <script src="/js/cielo.js?v=2" type="module"></script>
     <script src="/js/rizoma.js?v=2" type="module"></script>
-    <script src="/js/canal.js?v=1" type="module"></script>
-    <script src="/js/cursor.js?v=2" type="module"></script>
+    <script src="/js/canal.js?v=2" type="module"></script>
+    <script src="/js/cursor.js?v=20" type="module"></script>
 
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_MX" />
@@ -38,10 +38,10 @@
     <meta name="twitter:title" content="Solaris Fractal: música, videos y convergencias" />
     <meta name="twitter:description" content="La verdad está en las convergencias." />
     <meta name="twitter:image" content="https://solarisfractal.com/compartir-lestat.jpg" />
-    <link rel="stylesheet" href="/menu.css?v=4" />
-    <link rel="stylesheet" href="/pie.css?v=4" />
-    <script src="/menu.js?v=4" type="module"></script>
-    <script src="/pie.js?v=4" type="module"></script>
+    <link rel="stylesheet" href="/menu.css?v=5" />
+    <link rel="stylesheet" href="/pie.css?v=5" />
+    <script src="/menu.js?v=5" type="module"></script>
+    <script src="/pie.js?v=5" type="module"></script>
     <link rel="alternate" hreflang="es" href="https://solarisfractal.com/" />
     <link rel="alternate" hreflang="en" href="https://solarisfractal.com/en/" />
     <link rel="alternate" hreflang="x-default" href="https://solarisfractal.com/" />
@@ -52,6 +52,7 @@
       <button class="menu-boton" type="button" aria-label="Menú" aria-expanded="false" aria-controls="menu-lista"><img src="/assets/prisma.webp" width="181" height="148" alt="" /><span class="rayos" aria-hidden="true"><i></i><i></i><i></i></span></button>
       <ul id="menu-lista">
         <li><a href="/" aria-current="page">Inicio</a></li>
+        <li><a href="/blog">Blog</a></li>
         <li><a href="https://agenda.solarisfractal.com/">Agenda</a></li>
         <li><a href="https://tarot.solarisfractal.com/">Tarot</a></li>
         <li><a href="https://solarisfractal.app/">App</a></li>
@@ -77,7 +78,7 @@
 
     <main>
       <div class="horizonte" aria-hidden="true"><svg viewBox="0 0 1600 120" preserveAspectRatio="none"><path class="onda" pathLength="1" d="M0 70C300 10 560 20 800 60S1320 120 1600 50" /><path class="onda dos" pathLength="1" d="M0 50C280 110 540 100 800 60S1300 0 1600 70" /><path class="luz" pathLength="1" d="M0 70C300 10 560 20 800 60S1320 120 1600 50" /></svg></div>
-      <section class="canal musica" id="musica">
+      <section class="canal" id="musica">
         <h2>Dale play</h2>
         <div class="escenario">
           <div class="estreno" id="estreno">
@@ -86,7 +87,7 @@
             <h3>La Princesa y la Bruja</h3>
           </div>
           <div class="spotify">
-            <iframe src="https://open.spotify.com/embed/artist/7yPh4PJylpsFY5pio0n7DA?theme=0" title="Solaris Fractal en Spotify" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+            <div class="musica-lugar" id="musica-lugar"></div>
             <a class="liga" href="https://open.spotify.com/artist/7yPh4PJylpsFY5pio0n7DA" target="_blank" rel="noopener">Seguir en Spotify</a>
           </div>
         </div>
@@ -199,6 +200,8 @@
         <p>Una nueva forma de observar el patrón.</p>
         <p>Este viaje promete turbulencia. <a href="/privacidad">Privacidad</a></p>
       </div>
+      <link rel="stylesheet" href="/musica.css?v=5" />
+      <script src="/musica.js?v=5" type="module"></script>
     </footer>
   </body>
 </html>

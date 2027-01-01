@@ -96,7 +96,7 @@ function iniciar(prisma) {
     ;[x, y] = [e.clientX, e.clientY]
     lienzo.style.transform = `translate3d(${x - PUNTA[0]}px, ${y - PUNTA[1]}px, 0)`
     const sobre = e.target instanceof Element ? e.target : null
-    const escribe = Boolean(sobre?.closest("input"))
+    const escribe = Boolean(sobre?.closest("input, iframe"))
     if (escribe === visible) mostrar(!escribe)
     meta = sobre?.closest("a, button, summary, label") ? 1.18 : 1
     if (!escribe && Math.hypot(x - ultimaX, y - ultimaY) > 22) {
@@ -108,6 +108,8 @@ function iniciar(prisma) {
     if (e.pointerType === "mouse" && visible) for (let i = 0; i < 9; i++) chispa(x + 4, y + 8, 2.4)
   })
   raiz.addEventListener("mouseleave", () => mostrar(false))
+  // Dentro de un marco (Spotify, YouTube) el ratón ya no avisa: se esconde al entrar
+  addEventListener("pointerover", (e) => { if (e.target.tagName === "IFRAME") mostrar(false) })
 }
 
 if (matchMedia("(any-hover: hover) and (any-pointer: fine)").matches && !matchMedia("(prefers-reduced-motion: reduce)").matches) {

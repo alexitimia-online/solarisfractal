@@ -33,6 +33,7 @@ document.addEventListener("click", (e) => {
   const liga = e.target.closest?.("[data-video]")
   if (!liga || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
   e.preventDefault()
+  dispatchEvent(new Event("solaris-pausa")) // que no suenen el video y Spotify a la vez (musica.js)
   if (liga.closest("#estreno")) liga.replaceWith(reproductor(liga.dataset.video))
   else cine(liga.dataset.video)
 })

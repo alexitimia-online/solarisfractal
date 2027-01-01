@@ -42,8 +42,36 @@ a.ficha:hover :is(h2, h3) { text-decoration: underline; text-decoration-thicknes
 .fuentes li::marker { font-weight: 800; color: #ffd21f; }
 .fuentes li:target { outline: 2px solid var(--cian); outline-offset: 0.5rem; border-radius: 4px; }
 .fuentes small { display: block; font-size: 1rem; color: var(--suave); }
-.pasa { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem 1.4rem; margin-top: 3rem; font-weight: 800; }
-.pasa button { font-size: 1.0625rem; line-height: 1.3; }
+.pasa { margin-top: 3rem; }
+.lectura .pasa h2 { color: inherit; margin: 0 0 1.1rem; }
+.pasa ul { display: flex; flex-wrap: wrap; gap: 0.8rem; margin: 0; padding: 0; list-style: none; }
+.pasa .red { display: grid; place-items: center; width: 3.25rem; height: 3.25rem; min-height: 0; padding: 0; border: 0; border-radius: 50%; color: #fff; background: var(--r); box-shadow: none; cursor: pointer; transition: transform 0.18s ease-out; }
+.pasa .red svg { width: 1.6rem; height: 1.6rem; fill: currentColor; }
+.pasa .red:hover { transform: translateY(-3px) scale(1.06); }
+.whatsapp { --r: #25d366; } .facebook { --r: #0866ff; } .telegram { --r: #26a5e4; } .pinterest { --r: #e60023; }
+.instagram { --r: linear-gradient(45deg, #feda75, #fa7e1e 25%, #d62976 50%, #962fbf 75%, #4f5bd5); }
+.pasa :is(.x, .threads) { --r: #fff; color: #000; }
+.pasa-aviso { min-height: 1.7em; margin-top: 0.7rem; font-size: 1.0625rem; font-weight: 700; color: #ffd21f; }
+@media (prefers-reduced-motion: reduce) { .pasa .red { transition: none; } .pasa .red:hover { transform: none; } }
+
+.comentarios { margin-top: 2.2rem; padding-top: 0.4rem; border-top: 2px solid rgb(255 248 232 / 0.35); }
+.lectura .comentarios h2 { color: inherit; margin-top: 1.8rem; }
+.cuentas { display: flex; flex-wrap: wrap; gap: 0.7rem; }
+.cuentas p { flex: 0 0 100%; }
+.comentarios button { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 3.25rem; padding: 0.5rem 1.3rem; border: 0; border-radius: 99px; font: 800 1.0625rem/1.2 inherit; font-family: inherit; color: #1b1130; background: #fff; box-shadow: none; cursor: pointer; }
+.comentarios button.solaris, .comentarios button[type="submit"] { background: #ffd21f; }
+.comentarios button:hover { filter: brightness(0.92); }
+.cuentas svg { width: 1.3rem; height: 1.3rem; fill: #1b1130; } .cuentas [data-con="facebook"] svg { fill: #0866ff; } .cuentas img { border-radius: 50%; }
+.comentarios form { display: grid; gap: 0.7rem; justify-items: start; } .comentarios form[hidden], .cuentas[hidden] { display: none; }
+.comentarios textarea { box-sizing: border-box; width: 100%; padding: 0.9rem 1rem; border: 2px solid rgb(255 248 232 / 0.5); border-radius: 12px; font: inherit; color: inherit; background: rgb(255 248 232 / 0.08); resize: vertical; }
+.comentarios label { font-weight: 800; }
+.comentarios button.cambia, .comentarios button.responde { min-height: 2.75rem; padding: 0; color: inherit; background: none; text-decoration: underline; text-underline-offset: 0.2em; }
+.quien { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.2rem; }
+.comentarios ol { margin: 2rem 0 0; padding: 0; list-style: none; }
+.comentarios li { padding: 1.2rem 0 0.4rem; border-top: 1px solid rgb(255 248 232 / 0.22); }
+.comentarios li.respuesta { margin-left: clamp(1.2rem, 5vw, 3rem); }
+.comentarios li p { margin: 0.3rem 0 0; white-space: pre-line; overflow-wrap: anywhere; }
+.comentarios li small { font-size: 1rem; color: var(--suave); }
 .sigue { padding: 0 var(--margen) 1.6rem; }
 
 @media (max-width: 62rem) {
@@ -59,3 +87,4 @@ a.ficha:hover :is(h2, h3) { text-decoration: underline; text-decoration-thicknes
   .mas .ficha img { height: auto; aspect-ratio: 5 / 4; }
   .lectura { font-size: 1.125rem; }
 }
+.pronto { padding: 0 var(--margen); font-size: 1.3rem; font-weight: 800; }

@@ -182,7 +182,10 @@ h2 { font-size: clamp(2.2rem, 4.5vw, 3.4rem); }
 .estreno p { margin-top: 1.1rem; font-weight: 800; color: #ffd21f; }
 .estreno h3 { margin-top: 0.1rem; font-size: clamp(1.7rem, 2.8vw, 2.4rem); }
 .spotify { display: flex; flex-direction: column; }
-.spotify iframe { flex: 1; width: 100%; min-height: 22rem; border: 0; border-radius: 14px; background: #121212; }
+.musica-lugar { flex: 1; min-height: 22rem; border-radius: 14px; background: #121212; }
+/* Dentro del marco el reproductor ya va abajo: aquí no se repite (musica.js) */
+.en-marco .escenario { grid-template-columns: minmax(0, 64rem); }
+.en-marco .spotify { display: none; }
 .spotify .liga { margin-top: 0.6rem; align-self: start; }
 
 .rejilla { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem 1.5rem; }
@@ -220,7 +223,7 @@ h2 { font-size: clamp(2.2rem, 4.5vw, 3.4rem); }
 
 @media (max-width: 62rem) {
   .escenario { grid-template-columns: minmax(0, 1fr); }
-  .spotify iframe { flex: none; height: 22rem; }
+  .musica-lugar { flex: none; height: 22rem; }
   .rejilla { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .tira { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(12.5rem, 44vw); overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-left: var(--margen); margin-inline: calc(-1 * var(--margen)) !important; padding-inline: var(--margen) !important; padding-bottom: 0.8rem !important; }
   .tira li { scroll-snap-align: start; }

@@ -1,1 +1,6 @@
+# Con la música puesta, la dirección de otro sitio de Solaris se escribe así (musica.js)
+/agenda  https://agenda.solarisfractal.com/  302
+/agenda/*  https://agenda.solarisfractal.com/:splat  302
+/tarot  https://tarot.solarisfractal.com/  302
+/tarot/*  https://tarot.solarisfractal.com/:splat  302
 /en/*  /en/404.html  404
