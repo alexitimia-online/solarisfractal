@@ -7,27 +7,36 @@
 .campos li::before { content: ""; width: 0.7rem; height: 0.7rem; border-radius: 50%; background: var(--c); }
 
 /* Cada entrada lleva el color del chakra de su día */
-.ficha { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); color: var(--letra); background: var(--tono); text-decoration: none; }
-.ficha img { display: block; width: 100%; height: 100%; min-height: 24rem; object-fit: cover; object-position: 50% 30%; }
-.ficha > div { align-self: center; padding: clamp(1.8rem, 5vw, 5rem) clamp(1.25rem, 4vw, 4rem) clamp(1.8rem, 5vw, 5rem) var(--margen); }
-.ficha h1, .ficha h2 { font-size: clamp(2.2rem, 4.2vw, 4.2rem); }
+.ficha { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 27rem); gap: clamp(2rem, 6vw, 6rem); align-items: center; padding: clamp(2rem, 4.5vw, 4.5rem) var(--margen); color: var(--letra); background: var(--tono); }
+.ficha img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; }
+.ficha h1 { font-size: clamp(2.2rem, 4.2vw, 4.2rem); }
 .ficha p { margin-top: 1.2rem; font-size: 1.2rem; line-height: 1.5; max-width: 34rem; }
 .ficha .cuando { margin: 0 0 1rem; font-size: 1.0625rem; font-weight: 800; }
-a.ficha:hover :is(h2, h3) { text-decoration: underline; text-decoration-thickness: 0.06em; text-underline-offset: 0.14em; }
-.ficha:focus-visible { outline-offset: -6px; }
 
-.mas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.mas .ficha { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
-.mas .ficha img { min-height: 0; height: auto; aspect-ratio: 4 / 3; }
-.mas .ficha > div { align-self: start; padding: 1.6rem clamp(1.25rem, 2.4vw, 2.4rem) 2.6rem; }
-.mas .ficha h3 { font-size: clamp(1.6rem, 2.1vw, 2.1rem); line-height: 1.1; }
-.mas .ficha p { font-size: 1.0625rem; margin-top: 0.8rem; }
-.mas .ficha .cuando { margin: 0 0 0.6rem; }
+/* Las imágenes van siempre en 4:5 y completas */
+.mas { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr)); gap: clamp(3rem, 4.5vw, 4.5rem) clamp(2rem, 4vw, 4rem); max-width: 84rem; margin: 0 auto; padding: 0 var(--margen); }
+.chica { display: block; color: inherit; text-decoration: none; }
+.chica[hidden] { display: none; }
+.chica img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; background: var(--tono); }
+.chica .cuando { margin: 1rem 0 0.35rem; font-size: 1rem; color: var(--suave); }
+.chica :is(h2, h3) { margin: 0; font-size: 1.3rem; line-height: 1.2; text-wrap: balance; }
+.chica:hover :is(h2, h3) { text-decoration: underline; text-decoration-thickness: 0.06em; text-underline-offset: 0.14em; }
+.chica:focus-visible { outline-offset: 6px; }
+
+.filtro { max-width: 84rem; margin: 0 auto 2.6rem; padding: 0 var(--margen); }
+.filtro[hidden] { display: none; }
+.filtro > div { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.filtro button { min-height: 2.75rem; padding: 0.3rem 1.05rem; border: 1.5px solid var(--c); background: none; color: #fff8e8; font-size: 1.0625rem; font-weight: 700; }
+.filtro button:hover { filter: none; background: color-mix(in srgb, var(--c) 24%, transparent); }
+.filtro button[aria-pressed="true"] { background: var(--c); color: #14092b; }
+.filtro p { margin: 1.1rem 0 0; color: var(--suave); }
 .blog-fin { padding-bottom: 5.5rem; }
 
 .lectura { max-width: 43rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; font-size: 1.1875rem; line-height: 1.72; }
 .lectura > p + p { margin-top: 1.25em; }
 .lectura h2 { font-size: clamp(1.8rem, 3vw, 2.3rem); margin: 2.6rem 0 0.9rem; color: #ffd21f; }
+.lectura .campos a { color: inherit; text-decoration: none; }
+.lectura .campos a:hover { text-decoration: underline; }
 .lectura .campos { margin-bottom: 2.2rem; font-size: 1.0625rem; color: var(--suave); }
 .nota { font-size: 0.72em; line-height: 0; vertical-align: 0.45em; margin-left: 0.1em; }
 .nota a { padding: 0.5em 0.3em 0.5em 0.1em; font-weight: 800; color: #ffd21f; text-decoration: none; }
@@ -75,19 +84,14 @@ a.ficha:hover :is(h2, h3) { text-decoration: underline; text-decoration-thicknes
 .comentarios li.respuesta { margin-left: clamp(1.2rem, 5vw, 3rem); }
 .comentarios .dicho { margin-top: 0.3rem; white-space: pre-line; overflow-wrap: anywhere; }
 .de-casa { color: #ffd21f; }
-.sigue { padding: 0 var(--margen) 1.6rem; }
+.sigue { max-width: 84rem; margin: 0 auto; padding: 0 var(--margen) 1.6rem; }
 
-@media (max-width: 62rem) {
-  .mas { grid-template-columns: minmax(0, 1fr); }
-  .mas .ficha { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); grid-template-rows: auto; }
-  .mas .ficha img { height: 100%; aspect-ratio: auto; min-height: 12rem; }
-}
 @media (max-width: 46rem) {
-  .ficha { grid-template-columns: minmax(0, 1fr); }
-  .ficha img { min-height: 0; height: auto; aspect-ratio: 5 / 4; }
-  .ficha > div { padding: 1.6rem 1.25rem 2.4rem; }
-  .mas .ficha { grid-template-columns: minmax(0, 1fr); }
-  .mas .ficha img { height: auto; aspect-ratio: 5 / 4; }
+  .ficha { grid-template-columns: minmax(0, 1fr); gap: 1.8rem; padding: 1.8rem 1.25rem 2.4rem; }
+  .ficha img { max-width: 24rem; }
+  .mas { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.4rem 1.25rem; }
+  .chica :is(h2, h3) { font-size: 1.0625rem; }
+  .filtro button { font-size: 1rem; padding-inline: 0.9rem; }
   .lectura { font-size: 1.125rem; }
 }
 .pronto { padding: 0 var(--margen); font-size: 1.3rem; font-weight: 800; }
