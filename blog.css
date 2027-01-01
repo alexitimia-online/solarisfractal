@@ -31,6 +31,9 @@
 .filtro button:hover { filter: none; }
 @media (hover: hover) { .filtro button:not([aria-pressed="true"]):hover { background: color-mix(in srgb, var(--c, #fff8e8) 24%, transparent); } }
 .filtro button[aria-pressed="true"] { background: var(--c); color: #14092b; }
+.filtro .limpia { --c: #ffd21f; gap: 0.4rem; border-style: dashed; color: #ffd21f; }
+.filtro .limpia svg { width: 1.05rem; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; }
+.filtro .limpia[aria-disabled="true"] { --c: rgb(255 248 232 / 0.45); color: var(--suave); cursor: default; }
 .filtro p { margin: 1.1rem 0 0; color: var(--suave); }
 /* Las barajas: dos franjas de cartas que se deslizan (blog.js). Cada carta lleva su imagen completa en 4:5 con orilla de naipe. */
 .mas.barajas.lista { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.6rem; padding: 0; }

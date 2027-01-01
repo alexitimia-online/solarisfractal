@@ -16,13 +16,14 @@ if (filtro) {
   const filtra = () => {
     const pide = decodeURIComponent(location.hash.slice(1)).split(","), puestos = botones.filter((b) => b.dataset.tema && pide.includes(b.dataset.tema)), temas = puestos.map((b) => b.dataset.tema)
     botones.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.tema ? temas.includes(b.dataset.tema) : !temas.length)))
+    filtro.querySelector(".limpia").setAttribute("aria-disabled", String(!temas.length))
     fichas.forEach((f) => { f.hidden = temas.length > 0 && !f.dataset.temas.split(" ").some((t) => temas.includes(t)) })
     const quedan = fichas.filter((f) => !f.hidden), n = quedan.length
     barajas?.(quedan)
     dice.textContent = `${n} ${n === 1 ? dice.dataset.uno : dice.dataset.varias}${puestos.length ? dice.dataset.con + puestos.map((b) => b.textContent).join(dice.dataset.o) : ""}`
   }
   filtro.addEventListener("click", (e) => {
-    const b = e.target.closest("[data-tema]"); if (!b) return
+    const b = e.target.closest("[data-tema], .limpia"); if (!b || b.getAttribute("aria-disabled") === "true") return
     const temas = b.dataset.tema ? botones.filter((x) => x.dataset.tema && (x.getAttribute("aria-pressed") === "true") !== (x === b)).map((x) => x.dataset.tema) : []
     history.replaceState(history.state, "", temas.length ? "#" + temas.join(",") : location.pathname + location.search)
     filtra()
