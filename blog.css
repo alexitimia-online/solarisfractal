@@ -87,3 +87,4 @@ a.ficha:hover :is(h2, h3) { text-decoration: underline; text-decoration-thicknes
   .mas .ficha img { height: auto; aspect-ratio: 5 / 4; }
   .lectura { font-size: 1.125rem; }
 }
+.pronto { padding: 0 var(--margen); font-size: 1.3rem; font-weight: 800; }
