@@ -38,7 +38,7 @@
 /* Las barajas: dos franjas de cartas que se deslizan (blog.js). Cada carta lleva su imagen completa en 4:5 con orilla de naipe. */
 .mas.barajas.lista { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.6rem; padding: 0; }
 .baraja { --w: clamp(8.4rem, 11.5vw, 12rem); min-width: 0; }
-.baraja .mesa { position: relative; height: calc(var(--w) * 1.64); overflow-x: clip; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.baraja .mesa { position: relative; isolation: isolate; z-index: 0; height: calc(var(--w) * 1.64); overflow-x: clip; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
 .baraja .mesa.agarrada { cursor: grabbing; }
 .baraja .chica { position: absolute; left: 50%; top: calc(var(--w) * 0.14); width: var(--w); margin-left: calc(var(--w) / -2); padding: 0.32rem; border-radius: 0.7rem; background: #fff8e8; box-shadow: 0 0.5rem 1.4rem rgb(0 0 0 / 0.55); will-change: transform; -webkit-tap-highlight-color: transparent; }
 .baraja .chica img { border-radius: 0.42rem; pointer-events: none; }
