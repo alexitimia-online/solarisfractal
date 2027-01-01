@@ -157,3 +157,85 @@ h2 { font-size: clamp(2.2rem, 4.5vw, 3.4rem); }
 .texto { max-width: 42rem; margin: 0 auto; padding: 3rem 1.25rem 5rem; }
 .texto h1 { font-size: 2.4rem; margin: 1.6rem 0 1.2rem; }
 .texto h2 { font-size: 1.35rem; margin: 2rem 0 0.4rem; }
+
+/* El canal: música, videos, Instagram y lo que sale de aquí */
+.iconos { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 1.8rem 0 0 -0.7rem; padding: 0; }
+.iconos a { display: grid; place-items: center; width: 3.25rem; height: 3.25rem; border-radius: 50%; }
+.iconos svg { width: 1.9rem; height: 1.9rem; fill: #ffd21f; transition: scale 0.2s; }
+.iconos a:hover svg { scale: 1.15; fill: #fff8e8; }
+.canal { padding: clamp(4rem, 7vw, 6rem) var(--margen); }
+.canal + .canal { padding-top: 0; }
+.titular { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 0.4rem 2rem; }
+.canal ul { list-style: none; margin: 2rem 0 0; padding: 0; }
+
+.escenario { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(19rem, 1fr); gap: 2rem clamp(1.5rem, 3vw, 3rem); margin-top: 2rem; }
+.tapa { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: #0b0618; }
+.tapa img { display: block; width: 100%; height: 100%; object-fit: cover; transition: scale 0.5s; }
+.tapa iframe { display: block; width: 100%; height: 100%; border: 0; }
+[data-video] { display: block; text-decoration: none; }
+[data-video]:hover .tapa img { scale: 1.04; }
+.play { position: absolute; right: 0.8rem; bottom: 0.8rem; display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; background: #ffd21f; transition: scale 0.2s; }
+.play svg { width: 1.7rem; height: 1.7rem; fill: var(--tinta); }
+[data-video]:hover .play { scale: 1.12; }
+.estreno .play { right: 1.4rem; bottom: 1.4rem; width: 5rem; height: 5rem; }
+.estreno .play svg { width: 2.8rem; height: 2.8rem; }
+.estreno p { margin-top: 1.1rem; font-weight: 800; color: #ffd21f; }
+.estreno h3 { margin-top: 0.1rem; font-size: clamp(1.7rem, 2.8vw, 2.4rem); }
+.spotify { display: flex; flex-direction: column; }
+.spotify iframe { flex: 1; width: 100%; min-height: 22rem; border: 0; border-radius: 14px; background: #121212; }
+.spotify .liga { margin-top: 0.6rem; align-self: start; }
+
+.rejilla { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem 1.5rem; }
+.rejilla strong { display: block; margin-top: 0.7rem; font-size: 1.1rem; line-height: 1.35; }
+
+.instagram { background: linear-gradient(var(--noche), transparent 22%, transparent 78%, var(--noche)), radial-gradient(50% 60% at 82% 40%, rgb(163 16 110 / 0.45), transparent), radial-gradient(45% 60% at 12% 60%, rgb(91 31 168 / 0.5), transparent), #07031a; }
+.tira { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1rem; }
+.tira a { display: block; border-radius: 12px; overflow: hidden; aspect-ratio: 9 / 16; background: #0b0618; }
+.tira img { display: block; width: 100%; height: 100%; object-fit: cover; transition: scale 0.5s; }
+.tira a:hover img { scale: 1.05; }
+
+.piezas { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 1.5rem; margin-top: 2rem; }
+.pieza { position: relative; isolation: isolate; display: flex; flex-direction: column; align-items: start; justify-content: end; gap: 1rem; min-height: 20rem; padding: clamp(1.25rem, 2.4vw, 2rem); border-radius: 18px; overflow: hidden; text-decoration: none; background: #0b0618; }
+.pieza::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(transparent 30%, rgb(5 6 13 / 0.9) 78%); }
+.pieza img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; transition: scale 0.6s; }
+.pieza:hover img { scale: 1.03; }
+.pieza span { max-width: 30rem; line-height: 1.45; }
+.pieza strong { display: block; margin-bottom: 0.3rem; font: 800 clamp(1.7rem, 2.6vw, 2.3rem)/1.05 "Fira Condensed", "Arial Narrow", sans-serif; }
+.pieza b { display: inline-flex; align-items: center; min-height: 3.25rem; padding: 0.6rem 1.5rem; border-radius: 999px; background: linear-gradient(95deg, #8a1fc4, #e0006f 55%, #e2430c); font-weight: 800; }
+.p-tarot { grid-row: span 2; min-height: 41.5rem; }
+.p-tarot img { object-position: 50% 30%; }
+.p-agenda img, .p-app img { left: auto; right: 0; width: 66%; }
+.p-agenda img { object-position: 50% 52%; }
+.p-app img { object-position: 30% 40%; }
+.p-agenda::after, .p-app::after { background: linear-gradient(90deg, #0b0618 34%, rgb(11 6 24 / 0.55) 56%, transparent 78%); }
+.p-agenda span, .p-app span { max-width: 14.5rem; }
+
+.cine { width: min(70rem, 92vw, 150vh); max-width: none; padding: 0; border: 0; border-radius: 14px; overflow: visible; background: none; }
+.cine::backdrop { background: rgb(5 6 13 / 0.9); }
+.cine .tapa { box-shadow: 0 0 5rem rgb(138 60 255 / 0.45); }
+.cine button { position: absolute; right: 0; bottom: calc(100% + 0.6rem); min-height: 2.75rem; }
+/* El diálogo queda encima del cursor de prisma: ahí vuelve el cursor normal */
+.con-prisma .cine, .con-prisma .cine *:not(input) { cursor: auto !important; }
+.con-prisma .cine button:not(input) { cursor: pointer !important; }
+
+@media (max-width: 62rem) {
+  .escenario { grid-template-columns: minmax(0, 1fr); }
+  .spotify iframe { flex: none; height: 22rem; }
+  .rejilla { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tira { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(12.5rem, 44vw); overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-left: var(--margen); margin-inline: calc(-1 * var(--margen)) !important; padding-inline: var(--margen) !important; padding-bottom: 0.8rem !important; }
+  .tira li { scroll-snap-align: start; }
+}
+@media (max-width: 46rem) {
+  .piezas { grid-template-columns: minmax(0, 1fr); }
+  .p-tarot { min-height: 30rem; }
+  .p-agenda, .p-app { min-height: 30rem; }
+  .p-agenda img, .p-app img { width: 100%; height: 76%; bottom: auto; }
+  .p-agenda img { object-position: 50% 72%; }
+  .p-agenda::after, .p-app::after { background: linear-gradient(transparent 38%, #0b0618 74%); }
+  .p-agenda span, .p-app span { max-width: 30rem; }
+  .estreno .play { right: 0.9rem; bottom: 0.9rem; width: 3.75rem; height: 3.75rem; }
+  .rejilla { gap: 1.4rem 0.9rem; }
+  .rejilla strong { font-size: 1rem; }
+  .rejilla .play { width: 2.5rem; height: 2.5rem; right: 0.5rem; bottom: 0.5rem; }
+}
+@media (prefers-reduced-motion: reduce) { .tapa img, .tira img, .pieza img, .play { transition: none; } }
