@@ -8,22 +8,23 @@ export const pasaInstagram = async (b) => {
 }
 document.addEventListener("click", (e) => { const b = e.target.closest(".pasa button"); if (b) pasaInstagram(b) })
 
-// Filtro de la portada por #: la etiqueta elegida queda en la dirección para poder compartirla (/blog#tarot)
+// Filtro de la portada por #: se pueden encender varias etiquetas y salen las entradas que tengan cualquiera de ellas. Quedan en la dirección para compartirlas (/blog#tarot,familia)
 const filtro = document.querySelector(".filtro")
 if (filtro) {
   const botones = [...filtro.querySelectorAll("[data-tema]")], fichas = [...document.querySelectorAll(".mas [data-temas]")], dice = filtro.querySelector("p")
   const mesas = document.querySelector(".mas.barajas"), barajas = mesas && ponBarajas(mesas, filtro)
   const filtra = () => {
-    const pide = decodeURIComponent(location.hash.slice(1)), tema = botones.some((b) => b.dataset.tema === pide) ? pide : ""
-    botones.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.tema === tema)))
-    fichas.forEach((f) => { f.hidden = Boolean(tema) && !f.dataset.temas.split(" ").includes(tema) })
+    const pide = decodeURIComponent(location.hash.slice(1)).split(","), puestos = botones.filter((b) => b.dataset.tema && pide.includes(b.dataset.tema)), temas = puestos.map((b) => b.dataset.tema)
+    botones.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.tema ? temas.includes(b.dataset.tema) : !temas.length)))
+    fichas.forEach((f) => { f.hidden = temas.length > 0 && !f.dataset.temas.split(" ").some((t) => temas.includes(t)) })
     const quedan = fichas.filter((f) => !f.hidden), n = quedan.length
     barajas?.(quedan)
-    dice.textContent = `${n} ${n === 1 ? dice.dataset.uno : dice.dataset.varias}`
+    dice.textContent = `${n} ${n === 1 ? dice.dataset.uno : dice.dataset.varias}${puestos.length ? dice.dataset.con + puestos.map((b) => b.textContent).join(dice.dataset.o) : ""}`
   }
   filtro.addEventListener("click", (e) => {
     const b = e.target.closest("[data-tema]"); if (!b) return
-    history.replaceState(history.state, "", b.dataset.tema && b.getAttribute("aria-pressed") !== "true" ? "#" + b.dataset.tema : location.pathname + location.search)
+    const temas = b.dataset.tema ? botones.filter((x) => x.dataset.tema && (x.getAttribute("aria-pressed") === "true") !== (x === b)).map((x) => x.dataset.tema) : []
+    history.replaceState(history.state, "", temas.length ? "#" + temas.join(",") : location.pathname + location.search)
     filtra()
   })
   addEventListener("hashchange", filtra)

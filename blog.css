@@ -28,7 +28,8 @@
 .filtro[hidden] { display: none; }
 .filtro > div { display: flex; flex-wrap: wrap; gap: 0.6rem; }
 .filtro button { min-height: 2.75rem; padding: 0.3rem 1.05rem; border: 1.5px solid var(--c); background: none; color: #fff8e8; font-size: 1.0625rem; font-weight: 700; }
-.filtro button:hover { filter: none; background: color-mix(in srgb, var(--c) 24%, transparent); }
+.filtro button:hover { filter: none; }
+@media (hover: hover) { .filtro button:not([aria-pressed="true"]):hover { background: color-mix(in srgb, var(--c, #fff8e8) 24%, transparent); } }
 .filtro button[aria-pressed="true"] { background: var(--c); color: #14092b; }
 .filtro p { margin: 1.1rem 0 0; color: var(--suave); }
 /* Las barajas: dos franjas de cartas que se deslizan (blog.js). Cada carta lleva su imagen completa en 4:5 con orilla de naipe. */
