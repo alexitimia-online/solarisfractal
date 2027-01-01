@@ -91,3 +91,13 @@ a.ficha:hover :is(h2, h3) { text-decoration: underline; text-decoration-thicknes
   .lectura { font-size: 1.125rem; }
 }
 .pronto { padding: 0 var(--margen); font-size: 1.3rem; font-weight: 800; }
+
+.invita { margin-top: 2.6rem; padding: clamp(1.5rem, 5vw, 2.5rem); color: var(--letra); background: var(--tono); }
+.lectura .invita :is(h2, h3, p) { color: inherit; }
+.lectura .invita h2 { margin: 0 0 0.6rem; }
+.ganar { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1.2rem 2rem; margin: 1.5rem 0; }
+.ganar h3 { margin: 0 0 0.3rem; font-size: 1.25rem; } .ganar p { margin: 0; }
+.invita .entrar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem 1.5rem; margin: 0; }
+.lectura .invita .boton { display: inline-flex; align-items: center; min-height: 3.25rem; padding: 0.4rem 1.6rem; border-radius: 99px; font-weight: 800; color: #1b1130; background: #fff; text-decoration: none; }
+.invita .boton:hover { filter: brightness(0.92); } .lectura .invita .ya { color: inherit; font-weight: 800; }
+.invita small { display: block; margin-top: 0.8rem; font-size: 1rem; }
