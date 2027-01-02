@@ -13,10 +13,10 @@
     <link rel="icon" type="image/png" href="/assets/favicon.png" />
     <link rel="apple-touch-icon" href="/assets/favicon.png" />
     <link rel="preload" href="/fuentes/fira.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/inicio.css?v=4" />
+    <link rel="stylesheet" href="/inicio.css?v=5" />
     <script src="/js/logo.js?v=2" type="module"></script>
     <script src="/js/cielo.js?v=2" type="module"></script>
-    <script src="/js/rizoma.js?v=2" type="module"></script>
+    <script src="/js/rizoma.js?v=3" type="module"></script>
     <script src="/js/canal.js?v=2" type="module"></script>
     <script src="/js/cursor.js?v=20" type="module"></script>
 
@@ -129,16 +129,16 @@
         <h2>Campos de exploración</h2>
         <p class="bajada">Siete maneras de mirar el mismo patrón, y un punto donde se encuentran. Acércate a una y mira qué conlleva.</p>
         <ul id="rizoma" class="rizoma">
-          <li class="nodo n-ciencia" data-nodo="ciencia" style="--c:#ff5a47">
-            <button type="button" class="bola" aria-label="Ciencia: ver qué conlleva"><b aria-hidden="true"><svg viewBox="0 0 48 48" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round"><ellipse cx="24" cy="24" rx="21" ry="8"/><ellipse cx="24" cy="24" rx="21" ry="8" transform="rotate(60 24 24)"/><ellipse cx="24" cy="24" rx="21" ry="8" transform="rotate(120 24 24)"/><circle cx="24" cy="24" r="3.4" fill="currentColor"/></svg></b></button>
+          <li class="nodo n-ciencia" data-nodo="ciencia" style="--c:#ff4b37">
+            <button type="button" class="bola" aria-label="Ciencia: ver qué conlleva"><b aria-hidden="true"><img class="fig" src="/assets/simbolos/ciencia.svg" width="180" height="180" alt="" /></b></button>
             <div class="dato"><h3>Ciencia</h3><p>Medir lo que se repite.</p><ul><li>Física y astronomía</li><li>Matemáticas y fractales</li><li>Mente y neurociencia</li></ul></div>
           </li>
           <li class="nodo n-filosofia" data-nodo="filosofia" style="--c:#ff8b2d">
-            <button type="button" class="bola" aria-label="Filosofía: ver qué conlleva"><b aria-hidden="true">¿?</b></button>
+            <button type="button" class="bola" aria-label="Filosofía: ver qué conlleva"><b aria-hidden="true"><img class="fig" src="/assets/simbolos/filosofia.svg" width="180" height="180" alt="" /></b></button>
             <div class="dato"><h3>Filosofía</h3><p>Preguntar qué significa que se repita.</p><ul><li>Qué es el ser</li><li>El rizoma: pensar en red</li><li>Destino y libre albedrío</li></ul></div>
           </li>
           <li class="nodo n-espiritualidad" data-nodo="espiritualidad" style="--c:#ffd43b">
-            <button type="button" class="bola" aria-label="Espiritualidad: ver qué conlleva"><b aria-hidden="true"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 2Q26 22 46 24 26 26 24 46 22 26 2 24 22 22 24 2Z"/></svg></b></button>
+            <button type="button" class="bola" aria-label="Espiritualidad: ver qué conlleva"><b aria-hidden="true"><img class="fig" src="/assets/simbolos/espiritualidad.svg" width="180" height="180" alt="" /></b></button>
             <div class="dato"><h3>Espiritualidad</h3><p>Muchos caminos, y cada quien el suyo.</p><ul><li>Kabbalah y letras hebreas</li><li>Chakras y meditación</li><li>Creencias del mundo, sin juzgarlas</li></ul></div>
           </li>
           <li class="nodo n-convergencia" data-nodo="convergencia" style="--c:#c08bf0">
@@ -146,19 +146,19 @@
             <div class="dato"><h3>La convergencia</h3><p>El mismo patrón, contado en siete idiomas.</p><ul><li>Una idea no le quita nada a la otra</li><li>Donde coinciden, la raíz se parte y nace otra</li></ul></div>
           </li>
           <li class="nodo n-simbolos" data-nodo="simbolos" style="--c:#8f7bff">
-            <button type="button" class="bola" aria-label="Símbolos: ver qué conlleva"><b aria-hidden="true"><svg viewBox="0 0 48 48" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round"><path d="M24 5L43 39H5Z"/><circle cx="24" cy="27.5" r="7"/><circle cx="24" cy="27.5" r="1.8" fill="currentColor"/></svg></b></button>
+            <button type="button" class="bola" aria-label="Símbolos: ver qué conlleva"><b aria-hidden="true"><img class="fig" src="/assets/simbolos/simbolos.svg" width="180" height="180" alt="" /></b></button>
             <div class="dato"><h3>Símbolos</h3><p>El idioma en que te llegan las señales.</p><ul><li>Tarot y arquetipos</li><li>Numerología</li><li>Geometría sagrada</li><li>Eneagrama</li></ul></div>
           </li>
           <li class="nodo n-frecuencias" data-nodo="frecuencias" style="--c:#cf6bf2">
-            <button type="button" class="bola" aria-label="Frecuencias: ver qué conlleva"><b aria-hidden="true"><svg viewBox="0 0 48 48" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round"><path d="M5 20v8M12.600 13v22M20.200 5v38M27.800 11v26M35.400 16v16M43 21v6"/></svg></b></button>
+            <button type="button" class="bola" aria-label="Frecuencias: ver qué conlleva"><b aria-hidden="true"><img class="fig" src="/assets/simbolos/frecuencias.svg" width="180" height="180" alt="" /></b></button>
             <div class="dato"><h3>Frecuencias</h3><p>Lo que vibra, suena o hace clic contigo.</p><ul><li>Sonido y música</li><li>Ritmos y ciclos</li><li>La afinidad con otras personas</li></ul></div>
           </li>
           <li class="nodo n-naturaleza" data-nodo="naturaleza" style="--c:#62d36b">
-            <button type="button" class="bola" aria-label="Naturaleza: ver qué conlleva"><b aria-hidden="true"><svg viewBox="0 0 48 48" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round"><path d="M8 41C6 18 18 7 42 6 42 30 31 41 14 36M8 41C14 28 21 21 31 16"/></svg></b></button>
+            <button type="button" class="bola" aria-label="Naturaleza: ver qué conlleva"><b aria-hidden="true"><img class="fig" src="/assets/simbolos/naturaleza.svg" width="180" height="180" alt="" /></b></button>
             <div class="dato"><h3>Naturaleza</h3><p>El patrón antes de que le pusiéramos nombre.</p><ul><li>Raíces, ramas y espirales</li><li>La Luna y las estaciones</li><li>Cuerpo, plantas y piedras</li></ul></div>
           </li>
           <li class="nodo n-tecnologia" data-nodo="tecnologia" style="--c:#2ec8da">
-            <button type="button" class="bola" aria-label="Tecnología: ver qué conlleva"><b aria-hidden="true"><svg viewBox="0 0 48 48" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round"><rect x="13" y="13" width="22" height="22" rx="4"/><path d="M19 13V5M29 13V5M19 43v-8M29 43v-8M13 19H5M13 29H5M43 19h-8M43 29h-8"/><circle cx="24" cy="24" r="3.2" fill="currentColor"/></svg></b></button>
+            <button type="button" class="bola" aria-label="Tecnología: ver qué conlleva"><b aria-hidden="true"><img class="fig" src="/assets/simbolos/tecnologia.svg" width="180" height="180" alt="" /></b></button>
             <div class="dato"><h3>Tecnología</h3><p>Herramientas nuevas para preguntas viejas.</p><ul><li>Inteligencia artificial</li><li>Realidad virtual y metaverso</li><li>Mapas para seguir tus coincidencias</li></ul></div>
           </li>
         </ul>
