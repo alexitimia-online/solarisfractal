@@ -91,6 +91,7 @@ function afueraDelMarco() {
       c.addListener("playback_update", ({ data }) => { if (data && !data.isPaused && data.playingURI) encender() })
     })
     document.head.append(crear("script", { src: "https://open.spotify.com/embed/iframe-api/v1", async: true, onerror: simple }))
+    acomodar() // si el lugar ya estaba a la vista, nadie más lo avisa
   }
   function encender() {
     if (activa) return

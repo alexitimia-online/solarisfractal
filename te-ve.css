@@ -1,0 +1,111 @@
+/* Solaris Te Ve: la tele del inicio. MUESTRA sin publicar. */
+.tele { overflow-x: clip; position: relative; isolation: isolate; padding: 1.5rem var(--margen) clamp(4rem, 7vw, 6rem); }
+.tele::before { content: ""; position: absolute; inset: 0 0 auto; height: min(56rem, 62vw); z-index: -2; background: linear-gradient(0deg, var(--noche), transparent 45%), linear-gradient(90deg, var(--noche) 18%, rgb(5 6 13 / 0.35) 60%), url("/assets/first-resonance.webp") 50% 30% / cover no-repeat; }
+.tele .marca { display: block; width: min(21rem, 70vw); margin-left: -0.2rem; }
+.tele-titulo { display: flex; flex-wrap: wrap; align-items: end; gap: 0.6rem 2.4rem; margin: 1.1rem 0 1.5rem; }
+.tele-titulo h1 { font-size: clamp(3rem, 5.2vw, 5rem); line-height: 0.95; }
+.tele-titulo h1 span { display: inline; }
+.tele-titulo p { max-width: 31rem; font-size: 1.15rem; line-height: 1.45; }
+
+.aparato { display: grid; grid-template-columns: minmax(0, 1fr) 22rem; gap: 0 1.25rem; }
+.pantalla { position: relative; aspect-ratio: 16 / 9; border-radius: 18px; background: #0b0618; }
+/* La luz de la tele: la portada de lo que está al aire, desenfocada, alumbra alrededor */
+.luz-tele { position: absolute; inset: -2.5rem; z-index: -1; width: calc(100% + 5rem); height: calc(100% + 5rem); object-fit: cover; filter: blur(3.2rem) saturate(1.5); opacity: 0.5; border-radius: 4rem; pointer-events: none; }
+.cuadro { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; background: #0b0618; }
+.apagada { overflow: hidden; }
+.cuadro .video iframe { display: block; width: 100%; height: 100%; border: 0; }
+.cuadro .video { position: absolute; inset: 0; }
+.nieve { position: absolute; inset: 0; z-index: 4; width: 100%; height: 100%; image-rendering: pixelated; pointer-events: none; }
+
+.apagada { position: absolute; inset: 0; }
+.apagada > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.apagada::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(5 6 13 / 0.92), rgb(5 6 13 / 0.55) 48%, transparent 78%), linear-gradient(0deg, rgb(5 6 13 / 0.7), transparent 40%); }
+.apagada > div { position: absolute; z-index: 2; left: clamp(1.1rem, 3.5vw, 3rem); bottom: clamp(1.1rem, 3.2vw, 2.6rem); max-width: min(27rem, 62%); }
+.apagada p { font-weight: 800; color: #ffd21f; }
+.apagada h2 { margin: 0.2rem 0 1.3rem; font-size: clamp(1.7rem, 3.4vw, 3.1rem); }
+.apagada button { min-height: 3.5rem; padding-inline: 1.7rem; font-size: 1.1rem; }
+.asoma { all: unset; position: absolute; z-index: 3; right: -1.5%; bottom: 0; width: 36%; line-height: 0; overflow: hidden; cursor: pointer; }
+.asoma img { display: block; width: 100%; height: auto; transform-origin: 100% 100%; transform: translate(calc(var(--x, 0) * 3% + 8%), calc(var(--y, 0) * 3% + 6%)) rotate(calc(var(--x, 0) * 3deg)); transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.3, 1); }
+.asoma.escondido img { transform: translate(38%, 78%) rotate(14deg); }
+.asoma:focus-visible { outline: 3px solid var(--cian); outline-offset: -4px; border-radius: 12px; }
+
+.radio { position: absolute; inset: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(18rem, 24rem); gap: 1.5rem; padding: clamp(1rem, 2.6vw, 2rem); background: radial-gradient(70% 90% at 20% 20%, rgb(138 60 255 / 0.55), transparent), radial-gradient(60% 80% at 60% 100%, rgb(224 0 111 / 0.5), transparent), #0d0620; }
+.radio h2 { align-self: end; font-size: clamp(1.9rem, 3.6vw, 3.2rem); }
+.radio p { margin-top: 0.7rem; max-width: 24rem; line-height: 1.45; }
+.radio > div:first-child { align-self: end; }
+.radio .musica-lugar { min-height: 0; height: 100%; }
+
+.senal { position: absolute; inset: 0; }
+.senal > img { width: 100%; height: 100%; object-fit: cover; }
+.senal::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(5 6 13 / 0.94), rgb(5 6 13 / 0.6) 46%, transparent 80%); }
+.senal > div { position: absolute; z-index: 2; left: clamp(1.1rem, 3.5vw, 3rem); bottom: clamp(1.1rem, 3.2vw, 2.6rem); max-width: min(27rem, 66%); }
+.senal h2 { font-size: clamp(1.8rem, 3.4vw, 3.1rem); }
+.senal p { margin: 0.7rem 0 1.2rem; line-height: 1.45; }
+.senal.viva::after { background: linear-gradient(0deg, rgb(5 6 13 / 0.85), transparent 45%); }
+.senal.viva > div { max-width: none; right: 1.5rem; }
+.senal.viva p { margin-bottom: 0; }
+.vivo { display: inline-block; padding: 0.15rem 0.7rem; border-radius: 6px; background: #d6002b; font-weight: 800; }
+
+/* Dentro del marco el reproductor ya va abajo; y aquí la música se pone desde Radio, no desde el botón */
+.en-marco .radio { grid-template-columns: minmax(0, 1fr); }
+.en-marco .radio .musica-lugar, .pagina-tv .musica-boton { display: none !important; }
+/* Lestat asomado en la guía cuando no hay lista de videos */
+.guia.con-gato { background: url("/assets/canal/lestat-asoma.webp") calc(100% + 1rem) calc(100% + 1rem) / 15rem auto no-repeat #120a24; }
+
+/* El control: tres canales */
+.control { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; margin-top: 1.1rem; }
+.control button { justify-content: flex-start; gap: 0.8rem; min-height: 4rem; padding: 0.5rem 1.1rem; border-radius: 14px; background: #1a1030; text-align: left; line-height: 1.2; }
+.control button:hover { background: #2a1a4c; filter: none; }
+.control svg { flex: none; width: 1.7rem; height: 1.7rem; fill: #ffd21f; }
+.control span { min-width: 0; }
+.control small { display: block; font-size: 0.9rem; font-weight: 600; color: var(--suave); }
+.control [aria-pressed="true"] { background: #ffd21f; color: var(--tinta); }
+.control [aria-pressed="true"] svg { fill: var(--tinta); }
+.control [aria-pressed="true"] small { color: #3d2b5c; }
+
+/* La guía, donde Twitch pone el chat */
+.guia { grid-row: 1 / span 2; grid-column: 2; display: flex; flex-direction: column; min-height: 0; border-radius: 18px; background: #120a24; overflow: hidden; contain: size; }
+.guia h2 { padding: 1.1rem 1.2rem 0.7rem; font-size: 1.6rem; }
+.guia ol { list-style: none; margin: 0; padding: 0 0.6rem; flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: thin; scrollbar-color: #4a3474 transparent; }
+.guia li button { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: 0.15rem 0.8rem; align-items: center; justify-content: stretch; width: 100%; min-height: 0; padding: 0.5rem 0.6rem; border-radius: 12px; background: none; text-align: left; line-height: 1.25; }
+.guia li button:hover { background: #21143d; filter: none; }
+.guia li img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 7px; }
+.guia time, .guia .ahora { display: block; font-size: 0.9rem; font-weight: 700; color: var(--suave); }
+.guia .ahora { color: #ffd21f; }
+.guia [aria-current] { background: #21143d; }
+.guia progress { appearance: none; grid-column: 1 / -1; width: 100%; height: 4px; margin-top: 0.35rem; border: 0; border-radius: 9px; overflow: hidden; background: #43306a; }
+.guia progress::-webkit-progress-bar { background: #43306a; }
+.guia progress::-webkit-progress-value { background: #ffd21f; }
+.guia progress::-moz-progress-bar { background: #ffd21f; }
+.guia-pie { padding: 0.8rem 1.2rem 1rem; font-size: 0.98rem; line-height: 1.4; color: var(--suave); }
+.guia-pie button { min-height: 2.75rem; width: 100%; margin-top: 0.7rem; }
+.chat li { padding: 0.45rem 0.6rem; line-height: 1.4; }
+.chat b { color: #ffd21f; }
+.chat .l b { color: #c9a2ff; }
+.muestra-nota { margin-top: 0.9rem; color: var(--suave); }
+.muestra-nota button { all: unset; cursor: pointer; font-weight: 800; color: var(--papel); text-decoration: underline; text-underline-offset: 0.2em; }
+.muestra-nota button:focus-visible { outline: 3px solid var(--cian); outline-offset: 3px; }
+
+@media (max-width: 70rem) {
+  .guia.con-gato { padding-bottom: 9rem; background-size: 11rem auto; }
+  .aparato { grid-template-columns: minmax(0, 1fr); }
+  .guia { grid-row: auto; grid-column: auto; margin-top: 1.1rem; contain: none; }
+  .guia ol { max-height: 25rem; }
+}
+@media (max-width: 46rem) {
+  .tele { padding-top: 1rem; }
+  .tele::before { height: 34rem; background: linear-gradient(0deg, var(--noche), rgb(5 6 13 / 0.45)), url("/assets/first-resonance.webp") 70% 30% / cover no-repeat; }
+  .pantalla { margin-inline: calc(-1 * var(--margen)); border-radius: 0; }
+  .pantalla.alta { aspect-ratio: auto; height: 33rem; }
+  .apagada > div { max-width: 64%; }
+  .apagada h2 { margin-bottom: 0.7rem; font-size: 1.55rem; }
+  .apagada button { min-height: 3rem; font-size: 1rem; padding-inline: 1.3rem; }
+  .asoma { width: 36%; }
+  .control { gap: 0.4rem; }
+  .control button { flex-direction: column; justify-content: center; gap: 0.25rem; padding: 0.6rem 0.3rem; text-align: center; }
+  .control small { display: none; }
+  .radio { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: 1rem; }
+  .senal > div { max-width: none; right: 1.1rem; }
+  .senal::after { background: linear-gradient(0deg, rgb(5 6 13 / 0.95) 30%, rgb(5 6 13 / 0.2)); }
+}
+@media (prefers-reduced-motion: reduce) { .asoma img { transition: none; } }

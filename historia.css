@@ -1,0 +1,56 @@
+/* El inicio que cuenta la historia. MUESTRA sin publicar. */
+.hub .portada { min-height: min(100svh, 52rem, 54vw); }
+.hub .portada::before { background: linear-gradient(0deg, var(--noche), transparent 16%), linear-gradient(90deg, #03000f 30%, transparent 52%), url("/assets/historia/cartografos.webp") 100% 42% / auto 108% no-repeat, #03000f; }
+.hub .entrada { max-width: min(37rem, 40vw); }
+.identidad { margin-top: 1.3rem; font: 800 clamp(1.35rem, 1.9vw, 1.7rem)/1.25 "Fira Condensed", "Arial Narrow", sans-serif; text-wrap: balance; }
+
+.historia { position: relative; isolation: isolate; padding: clamp(4rem, 7vw, 6rem) var(--margen) clamp(3rem, 5vw, 5rem); display: grid; gap: clamp(5rem, 10vw, 9rem); }
+/* El hilo que une los capítulos: se va jalando al bajar (js/historia.js) */
+.hilo { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.hilo path { fill: none; stroke: #ff3048; stroke-width: 3; stroke-linecap: round; }
+.capitulo { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 1.5rem clamp(2rem, 6vw, 6rem); align-items: center; }
+.capitulo:nth-of-type(even) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
+.capitulo:nth-of-type(even) .lamina { order: 2; }
+.lamina { border-radius: 18px; overflow: hidden; box-shadow: 0 1.5rem 4rem rgb(5 6 13 / 0.8); }
+.lamina img { display: block; width: 100%; height: auto; }
+.capitulo h2 { font-size: clamp(2.3rem, 4.4vw, 4rem); }
+.capitulo p { margin-top: 1.1rem; max-width: 34rem; font-size: 1.15rem; line-height: 1.6; }
+.capitulo .liga { margin-top: 1rem; }
+.hub .trae { padding-top: clamp(3rem, 5vw, 5rem); }
+
+.tuyo { padding-top: clamp(5rem, 8vw, 7rem); }
+.preguntas { list-style: none; margin: 1.5rem 0 0; padding: 0; max-width: 34rem; }
+.preguntas li { padding: 0.75rem 0; border-top: 1px solid rgb(255 248 232 / 0.28); font: 800 clamp(1.25rem, 1.8vw, 1.5rem)/1.25 "Fira Condensed", "Arial Narrow", sans-serif; }
+
+.puertas { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1.25rem; margin-top: 2rem; }
+.puertas .pieza { grid-column: span 3; min-height: 21rem; }
+.puertas .d-tv { grid-column: span 6; min-height: clamp(20rem, 36vw, 31rem); }
+.puertas .d-tv::after { background: linear-gradient(90deg, rgb(5 6 13 / 0.94) 12%, rgb(5 6 13 / 0.4) 52%, transparent 74%); }
+.puertas .d-tv .gato-tv { left: auto; top: auto; right: 0; bottom: 0; width: auto; height: 82%; z-index: -1; scale: none; transition: translate 0.4s; }
+.puertas .d-tv:hover .gato-tv { translate: 0 6%; scale: none; }
+.puertas .d-tv strong { font-size: clamp(2.3rem, 4.4vw, 4rem); }
+.puertas .d-tv em { font-style: normal; font-weight: 800; color: #ffd21f; }
+.puertas .p-tarot { grid-row: auto; }
+.puertas .p-tarot, .puertas .p-agenda, .puertas .d-libro { grid-column: span 2; min-height: 29rem; }
+.puertas .p-tarot::after, .puertas .p-agenda::after, .puertas .d-libro::after { background: linear-gradient(transparent 36%, #0b0618 72%); }
+.puertas .p-agenda img { left: 0; width: 100%; height: 74%; object-position: 50% 60%; }
+.puertas .p-agenda span { max-width: none; }
+.puertas .d-libro img { height: 74%; object-position: 50% 82%; }
+.d-libro b { background: none; min-height: 0; padding: 0; color: #ffd21f; margin-block: 0.95rem; }
+
+.puertas .d-blog img { object-position: 50% 30%; }
+
+@media (max-width: 70rem) {
+  .hub .portada { min-height: 0; padding-bottom: 74vw; }
+  .hub .portada::before { background: linear-gradient(0deg, var(--noche), transparent 4rem), linear-gradient(180deg, #03000f calc(100% - 84vw), transparent calc(100% - 66vw)), url("/assets/historia/cartografos.webp") 100% 100% / auto 82vw no-repeat, #03000f; }
+  .hub .entrada { max-width: 37rem; }
+}
+@media (max-width: 54rem) {
+  .capitulo, .capitulo:nth-of-type(even) { grid-template-columns: minmax(0, 1fr); }
+  .capitulo:nth-of-type(even) .lamina { order: 0; }
+  .hilo { display: none; }
+  .puertas .pieza, .puertas .d-tv { grid-column: span 6 !important; min-height: 25rem; }
+  .puertas .d-tv::after { background: linear-gradient(0deg, rgb(5 6 13 / 0.95) 34%, rgb(5 6 13 / 0.1)); }
+  .puertas .d-tv .gato-tv { height: 42%; top: 12%; bottom: auto; }
+}
+@media (prefers-reduced-motion: reduce) { .gato-tv { transition: none !important; } }
