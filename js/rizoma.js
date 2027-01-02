@@ -52,7 +52,7 @@ function raiz(i, a, b, angosto) {
       const t = j / 16
       const e = Math.sin(Math.PI * t)
       const o = e * comba + e * amp * (Math.sin(t * 6.28 * k + f1) + 0.45 * Math.sin(t * 15 + f2))
-      const l = a.r * 0.9 + (d - a.r * 0.9 - b.r * 0.9) * t
+      const l = a.r * 0.6 + (d - a.r * 0.6 - b.r * 0.6) * t
       return [a.x + ux * l - uy * o, a.y + uy * l + ux * o]
     })
     const c = curva(pts)
@@ -86,6 +86,7 @@ function dibujar() {
   let s = CAMINOS.map(([a, b], i) => raiz(i, puntos[a], puntos[b], angosto)).join("")
   // cada nodo echa además raíces propias; varias se salen de la imagen
   Object.entries(puntos).forEach(([k, p], i) => {
+    if (nodos[k].bola.querySelector(".fig")) return // la figura ya trae sus ramitas
     const r = azar(i * 31 + 7)
     const cuantos = angosto ? 3 : 5
     let b = ""

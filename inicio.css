@@ -49,11 +49,12 @@ h2 { font-size: clamp(2.2rem, 4.5vw, 3.4rem); }
 .rizoma { position: relative; isolation: isolate; list-style: none; margin: 5rem 0 0; padding: 0; height: 64rem; }
 .rizoma > svg { position: absolute; inset: 0; z-index: -1; overflow: visible; pointer-events: none; }
 .nodo { --r: 7rem; position: absolute; width: min(15rem, 21%); translate: -50% 0; display: grid; justify-items: center; text-align: center; }
-.bola { position: relative; width: var(--r); height: var(--r); min-height: 0; padding: 0; border: 2px solid var(--c); border-radius: 50%; color: var(--c); background: radial-gradient(circle at 34% 28%, color-mix(in srgb, var(--c) 42%, #0b0618), color-mix(in srgb, var(--c) 12%, #0b0618) 68%); box-shadow: 0 0 2.2rem color-mix(in srgb, var(--c) 32%, transparent); transition: scale 0.25s; }
+/* Los símbolos son las figuras de la app: la forma dice qué es. Cada SVG trae 40 unidades de aire alrededor para sus ramitas. */
+.bola { position: relative; width: var(--r); height: var(--r); min-height: 0; padding: 0; border: 0; border-radius: 50%; color: var(--c); background: radial-gradient(circle, color-mix(in srgb, var(--c) 30%, transparent), transparent 68%); transition: scale 0.25s; }
 .bola:hover { filter: none; }
-.bola b { display: grid; place-items: center; font: 800 calc(var(--r) * 0.42)/1 "Fira Condensed", "Arial Narrow", "Noto Sans Hebrew", sans-serif; }
-.bola svg { width: calc(var(--r) * 0.46); height: calc(var(--r) * 0.46); fill: currentColor; }
-.bola img { display: block; width: calc(var(--r) * 0.68); height: auto; }
+.bola b { display: grid; place-items: center; width: 100%; height: 100%; }
+.bola img { display: block; width: calc(var(--r) * 0.92); height: auto; }
+.bola .fig { width: calc(var(--r) * 1.62); max-width: none; margin: calc(var(--r) * -0.31); }
 .dato { margin-top: 0.7rem; padding: 0 0.2rem; background: var(--noche); box-shadow: 0 0 1.1rem 0.3rem var(--noche); }
 .dato h3 { font: 800 1.15rem/1.3 Nunito, sans-serif; }
 .dato p { color: var(--suave); line-height: 1.45; }
