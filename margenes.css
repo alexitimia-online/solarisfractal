@@ -1,18 +1,16 @@
-/* Márgenes nuevos. MUESTRA sin publicar. El contenido se queda en una columna central de 74rem, lo que mide la app en
-   computadora (accesos + centro + resumen); los fondos siguen de orilla a orilla. Para todos los sitios: pasar a menu.css. */
+/* Márgenes nuevos. MUESTRA sin publicar. El contenido va en una columna central de 74rem, lo que mide la app en computadora;
+   los fondos siguen de orilla a orilla. Sirve igual en inicio, TV, blog, agenda y tarot (usan --margen o --m). */
 :root { --margen: max(1.5rem, 9vw - 0.5rem, 50vw - 37rem); --m: var(--margen); --aire: clamp(4.5rem, 9vw, 8.5rem); }
-.menu { padding-inline: var(--margen); }
+/* El banner de arriba NO lleva estos márgenes (Alex, 2 ene 2027): «debe ir bien centrado o se come la imagen» */
+.menu, .portada, .tele { --margen: clamp(1.25rem, 5vw, 5rem); --m: var(--margen); }
 .pie-solaris { --m: var(--margen); }
 .canal, .historia, .trae, .tuyo, .pie-novedades { padding-block: var(--aire); }
 .canal + .canal { padding-top: 0; }
 .canal + .libros, .libros + .canal { padding-top: var(--aire); }
-.aparato { grid-template-columns: minmax(0, 1fr) 19.5rem; }
-@media (max-width: 70rem) { .aparato { grid-template-columns: minmax(0, 1fr); } }
-@media (max-width: 48rem) { .menu ul { padding-inline: var(--margen); } }
-@media (max-width: 46rem) { .apagada > div, .senal > div { left: var(--margen); } }
-/* Portada: con más margen, el logo y la frase se acercaban al dibujo; el dibujo se corre un poco a la derecha */
+/* En el inicio, el dibujo completo y a todo lo ancho, igual que en la agenda */
 @media (min-width: 70.01rem) {
-  .hub .marca { width: min(37rem, 33vw); }
-  .hub .identidad { font-size: clamp(1.2rem, 1.6vw, 1.7rem); }
-  .hub .portada::before { background: linear-gradient(0deg, var(--noche), transparent 16%), linear-gradient(90deg, #03000f 33%, transparent 56%), url("/assets/historia/cartografos.webp") calc(100% + 5vw) 42% / auto 108% no-repeat, #03000f; background-position: 0 0, 0 0, right -5vw top 42%, 0 0; }
+  .hub .portada { min-height: min(100svh, 56rem, 56vw); }
+  .hub .portada::before { background: linear-gradient(0deg, var(--noche), transparent 14%), linear-gradient(90deg, #03000f 24%, transparent 48%), url("/assets/historia/cartografos.webp") 100% 0 / min(100%, 120rem) auto no-repeat, #03000f; }
 }
+/* La tele, en pantallas grandes: centrada y sin que los canales queden fuera de la vista */
+@media (min-width: 100rem) { .tele { --margen: max(5rem, 50vw - 48rem); } }
