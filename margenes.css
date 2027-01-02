@@ -1,0 +1,18 @@
+/* Márgenes nuevos. MUESTRA sin publicar. El contenido se queda en una columna central de 74rem, lo que mide la app en
+   computadora (accesos + centro + resumen); los fondos siguen de orilla a orilla. Para todos los sitios: pasar a menu.css. */
+:root { --margen: max(1.5rem, 9vw - 0.5rem, 50vw - 37rem); --m: var(--margen); --aire: clamp(4.5rem, 9vw, 8.5rem); }
+.menu { padding-inline: var(--margen); }
+.pie-solaris { --m: var(--margen); }
+.canal, .historia, .trae, .tuyo, .pie-novedades { padding-block: var(--aire); }
+.canal + .canal { padding-top: 0; }
+.canal + .libros, .libros + .canal { padding-top: var(--aire); }
+.aparato { grid-template-columns: minmax(0, 1fr) 19.5rem; }
+@media (max-width: 70rem) { .aparato { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 48rem) { .menu ul { padding-inline: var(--margen); } }
+@media (max-width: 46rem) { .apagada > div, .senal > div { left: var(--margen); } }
+/* Portada: con más margen, el logo y la frase se acercaban al dibujo; el dibujo se corre un poco a la derecha */
+@media (min-width: 70.01rem) {
+  .hub .marca { width: min(37rem, 33vw); }
+  .hub .identidad { font-size: clamp(1.2rem, 1.6vw, 1.7rem); }
+  .hub .portada::before { background: linear-gradient(0deg, var(--noche), transparent 16%), linear-gradient(90deg, #03000f 33%, transparent 56%), url("/assets/historia/cartografos.webp") calc(100% + 5vw) 42% / auto 108% no-repeat, #03000f; background-position: 0 0, 0 0, right -5vw top 42%, 0 0; }
+}
