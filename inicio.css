@@ -243,3 +243,25 @@ h2 { font-size: clamp(2.2rem, 4.5vw, 3.4rem); }
   .rejilla .play { width: 2.5rem; height: 2.5rem; right: 0.5rem; bottom: 0.5rem; }
 }
 @media (prefers-reduced-motion: reduce) { .tapa img, .tira img, .pieza img, .play { transition: none; } }
+
+/* Los libros: parados, con su lomo de hojas; al acercarse se enderezan */
+.libros { background: linear-gradient(var(--noche), transparent 18%, transparent 82%, var(--noche)), radial-gradient(45% 70% at 18% 55%, rgb(224 0 111 / 0.42), transparent), radial-gradient(50% 70% at 78% 50%, rgb(91 31 168 / 0.65), transparent), #0b0420; }
+.libros > .bajada { max-width: 40rem; }
+.estante { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem clamp(2rem, 5vw, 5rem); margin-top: 3rem; }
+.libro { display: grid; grid-template-columns: minmax(0, 17rem) minmax(0, 1fr); gap: 1.5rem clamp(2rem, 3vw, 3rem); align-items: center; }
+.tomo { position: relative; perspective: 60rem; }
+.tomo span { position: relative; display: block; transform-style: preserve-3d; transform: rotateY(24deg); transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.3, 1); }
+.libro:hover .tomo span { transform: rotateY(6deg); }
+.tomo img { position: relative; display: block; width: 100%; height: auto; border-radius: 3px 6px 6px 3px; box-shadow: 0 1.6rem 3rem rgb(0 0 0 / 0.6); }
+.tomo span::after { content: ""; position: absolute; top: 1%; right: 0; width: 1.7rem; height: 98%; transform-origin: 100% 50%; transform: rotateY(90deg); background: repeating-linear-gradient(90deg, #fff8e8 0 1px, #d9cdb8 1px 3px); }
+.libro > div:last-child { position: relative; z-index: 1; }
+.libro h3 { font-size: clamp(1.9rem, 2.6vw, 2.6rem); }
+.libro p { margin-top: 0.8rem; line-height: 1.5; }
+.libro .donde { font-weight: 800; color: #ffd21f; }
+.canal + .libros { padding-top: clamp(4rem, 7vw, 6rem); }
+@media (max-width: 70rem) { .estante { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 54rem) {
+  .libro { grid-template-columns: minmax(0, 1fr); justify-items: start; }
+  .tomo { width: min(15rem, 72%); margin-left: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) { .tomo span { transition: none; } }
